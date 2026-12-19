@@ -78,9 +78,30 @@ a.volver:hover { opacity: 0.85; }
 <body>
 <main>
   <div class="code">404</div>
-  <h1>Página no encontrada</h1>
-  <p>La página que buscas no existe o fue movida.</p>
-  <a class="volver" href="/">Volver al portafolio</a>
+  <h1 data-es="Página no encontrada" data-en="Page not found">Página no encontrada</h1>
+  <p data-es="La página que buscas no existe o fue movida." data-en="The page you are looking for does not exist or has been moved.">La página que buscas no existe o fue movida.</p>
+  <a class="volver" href="/" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
 </main>
+<script>
+// 404 bilingüe mínimo (sin i18n.js: el 404 puede servirse desde rutas arbitrarias).
+(function() {
+  var lang = null;
+  try { lang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+  if (lang !== 'en' && lang !== 'es') {
+    try { lang = localStorage.getItem('aamf-lang'); } catch (e) {}
+  }
+  if (lang !== 'en' && lang !== 'es') {
+    lang = (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'es';
+  }
+  if (lang !== 'en') return;
+  document.documentElement.lang = 'en';
+  document.title = 'Page not found — AAMF';
+  document.querySelectorAll('[data-es]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-en');
+  });
+  var cta = document.querySelector('a.volver');
+  if (cta) cta.href = '/?lang=en';
+})();
+</script>
 </body>
 </html>

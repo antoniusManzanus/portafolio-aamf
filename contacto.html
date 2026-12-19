@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AAMF — Contacto</title>
+<title data-i18n="meta.contacto.titulo">AAMF — Contacto</title>
 <link rel="icon" type="image/png" href="https://i.ibb.co/vxPfSrHd/LOGO-MANZANO.png">
 <link rel="apple-touch-icon" href="https://i.ibb.co/vxPfSrHd/LOGO-MANZANO.png">
-<meta name="description" content="Contacto — AAMF Estudio de Arquitectura, Veracruz México.">
+<meta name="description" content="Contacto — AAMF Estudio de Arquitectura, Veracruz México." data-i18n-content="meta.contacto.descripcion">
 <meta name="theme-color" content="#f0ede8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)">
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,200&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="i18n.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -105,6 +106,22 @@ html.dark .logo-img-dark  { opacity: 1; }
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .theme-toggle:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  cursor: pointer; user-select: none; white-space: nowrap;
+  background: var(--card-hover); border: 1px solid var(--border);
+  padding: 4px 8px; border-radius: 2px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lang-toggle:hover { border-color: var(--fg); }
+.lang-toggle .lang-opt { opacity: 0.45; transition: opacity 0.15s, color 0.15s; }
+html[lang="es"] .lang-toggle [data-lang-opt="es"],
+html[lang="en"] .lang-toggle [data-lang-opt="en"] { opacity: 1; color: var(--fg); font-weight: 500; }
+.lang-toggle .lang-sep { opacity: 0.3; }
+.lang-toggle:focus-visible,
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ── CONTACT LAYOUT ── */
 .contact-wrap {
@@ -316,6 +333,8 @@ footer {
   }
   .header-nav { display: none; }
   .theme-toggle { font-size: 9px; padding: 3px 7px; }
+  .lang-toggle { font-size: 9px; padding: 3px 6px; gap: 3px; }
+  .header-right { gap: 8px; }
 
   .contact-wrap {
     grid-template-columns: 1fr;
@@ -341,24 +360,25 @@ footer {
     <span class="logo-text" style="display:none;">AA<span style="color:var(--accent)">M</span>F</span>
   </div>
   <nav class="header-nav">
-    <a class="nav-item" href="index.html">Proyectos</a>
-    <a class="nav-item active" href="contacto.html">Contacto</a>
-    <a class="nav-item" href="perfil.html">Perfil</a>
+    <a class="nav-item" href="index.html" data-i18n="nav.proyectos">Proyectos</a>
+    <a class="nav-item active" href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+    <a class="nav-item" href="perfil.html" data-i18n="nav.perfil">Perfil</a>
   </nav>
   <div class="header-right">
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar modo"></button>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar modo" data-i18n-aria-label="tema.cambiar"></button>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar a inglés"><span class="lang-opt" data-lang-opt="es">ES</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
   </div>
 </header>
 
-<div id="contactContent" class="loading">Cargando...</div>
+<div id="contactContent" class="loading" data-i18n="contacto.cargando">Cargando...</div>
 
 <footer>
   <div style="font-family:var(--mono);font-size:13px;letter-spacing:-0.02em;font-weight:500;">AAMF</div>
   <div class="footer-mobile-nav">
-    <a class="footer-mobile-link" href="perfil.html">Perfil</a>
-    <a class="footer-mobile-link" href="index.html">Proyectos</a>
+    <a class="footer-mobile-link" href="perfil.html" data-i18n="nav.perfil">Perfil</a>
+    <a class="footer-mobile-link" href="index.html" data-i18n="nav.proyectos">Proyectos</a>
   </div>
-  <div class="footer-copy">Alberto Manzano · Arquitecto · Veracruz, México · © 2026</div>
+  <div class="footer-copy" data-i18n="footer.copy">Alberto Manzano · Arquitecto · Veracruz, México · © 2026</div>
 </footer>
 
 <!-- WhatsApp flotante -->
@@ -367,10 +387,12 @@ footer {
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
     <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.882l6.19-1.623A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-5.028-1.382l-.36-.214-3.733.979 1.003-3.624-.235-.373A9.77 9.77 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/>
   </svg>
-  Contacto
+  <span data-i18n="whatsapp.contacto">Contacto</span>
 </a>
 
 <script>
+const I18N = window.AAMF_I18N;
+
 // ── Modo oscuro / claro ──────────────────────────────────────────────
 const safeStorage = {
   get(key) {
@@ -388,7 +410,7 @@ const safeStorage = {
   document.documentElement.classList.toggle('dark', isDark);
   document.documentElement.classList.toggle('light', !isDark);
   const btn = document.getElementById('themeToggle');
-  if (btn) btn.textContent = isDark ? '● oscuro' : '○ claro';
+  if (btn) btn.textContent = isDark ? I18N.t('tema.oscuro') : I18N.t('tema.claro');
   document.documentElement.classList.add('no-transition');
 })();
 
@@ -408,7 +430,7 @@ function toggleTheme() {
 function updateToggleLabel() {
   const btn = document.getElementById('themeToggle');
   if (!btn) return;
-  btn.textContent = document.documentElement.classList.contains('dark') ? '● oscuro' : '○ claro';
+  btn.textContent = document.documentElement.classList.contains('dark') ? I18N.t('tema.oscuro') : I18N.t('tema.claro');
 }
 document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.remove('no-transition');
@@ -426,20 +448,11 @@ const ICONS = {
 };
 
 // ── Carga de datos ────────────────────────────────────────────────────
-async function loadContacto() {
-  let data;
-  try {
-    const res = await fetch('data/contacto.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    data = await res.json();
-  } catch(e) {
-    document.getElementById('contactContent').innerHTML =
-      '<p style="padding:40px;font-family:var(--mono);color:var(--muted)">No se pudo cargar la informaci\u00f3n de contacto.</p>';
-    return;
-  }
+let _contactoData = null;
 
+function renderContacto(data) {
   // Set WhatsApp buttons
-  const waUrl = `https://wa.me/52${data.telefono}?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios.`;
+  const waUrl = I18N.urlWhatsApp(data.telefono);
   const waBtn = document.getElementById('waBtn');
   if (waBtn) waBtn.href = waUrl;
 
@@ -462,21 +475,23 @@ async function loadContacto() {
 
   // Formatear teléfono: 10 dígitos → 229 127 4812
   const telFormateado = data.telefono.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+  const descripcion = I18N.pick(data, 'descripcion');
+  const ubicacion = I18N.pick(data, 'ubicacion').replace(/,\s*/g, ',<br>');
 
   document.getElementById('contactContent').innerHTML = `
     <div class="contact-wrap">
 
       <!-- COLUMNA IZQUIERDA -->
       <div class="contact-left">
-        <div class="contact-title-big">CON<br>TAC<br>TO</div>
+        <div class="contact-title-big">${I18N.t('contacto.tituloGrande')}</div>
         <div class="contact-divider"></div>
         <div class="contact-name">${data.nombre}</div>
-        <div class="contact-title-role">${data.titulo || 'Arquitecto'}</div>
-        ${data.descripcion ? `<p class="contact-desc">${data.descripcion}</p>` : ''}
+        <div class="contact-title-role">${I18N.pick(data, 'titulo') || I18N.t('contacto.rolDefault')}</div>
+        ${descripcion ? `<p class="contact-desc">${descripcion}</p>` : ''}
 
         <div class="contact-data">
           <div class="contact-data-item">
-            <span class="contact-data-label">Tel\u00e9fono</span>
+            <span class="contact-data-label">${I18N.t('contacto.telefono')}</span>
             <a class="contact-data-value" href="tel:+52${data.telefono}">+52 ${telFormateado}</a>
           </div>
           <div class="contact-data-item">
@@ -484,36 +499,56 @@ async function loadContacto() {
             <a class="contact-data-value" href="${waUrl}" target="_blank" rel="noopener">+52 ${telFormateado}</a>
           </div>
           <div class="contact-data-item">
-            <span class="contact-data-label">Correo</span>
+            <span class="contact-data-label">${I18N.t('contacto.correo')}</span>
             <a class="contact-data-value" href="mailto:${data.correo}">${data.correo}</a>
           </div>
         </div>
 
         <a class="contact-cta" href="${waUrl}" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.882l6.19-1.623A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-5.028-1.382l-.36-.214-3.733.979 1.003-3.624-.235-.373A9.77 9.77 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/>
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.882l6.19-1.623A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-5.028-1.382l-.36-.214-3.733.979 1.003-3.624-.235-.373A9.77 9.77 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/>
           </svg>
-          Iniciar conversaci\u00f3n
+          ${I18N.t('contacto.cta')}
         </a>
 
         <div class="contact-location">
-          <div class="location-label">\u2014 Ubicaci\u00f3n</div>
-          <div class="location-value">${data.ubicacion.replace(/,\s*/g, ',<br>')}</div>
+          <div class="location-label">${I18N.t('contacto.ubicacion')}</div>
+          <div class="location-value">${ubicacion}</div>
         </div>
       </div>
 
       <!-- COLUMNA DERECHA -->
       <div class="contact-right">
-        <div class="contact-section-label">\u2014 Redes sociales</div>
+        <div class="contact-section-label">${I18N.t('contacto.redes')}</div>
         <div class="social-list">
-          ${socialsHTML || '<p style="font-family:var(--mono);font-size:11px;color:var(--muted);padding:20px 0;">No hay redes sociales activas.</p>'}
+          ${socialsHTML || `<p style="font-family:var(--mono);font-size:11px;color:var(--muted);padding:20px 0;">${I18N.t('contacto.sinRedes')}</p>`}
         </div>
       </div>
 
     </div>
   `;
 }
+
+async function loadContacto() {
+  let data;
+  try {
+    const res = await fetch(I18N.url('data/contacto.json'));
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    data = await res.json();
+  } catch(e) {
+    document.getElementById('contactContent').innerHTML =
+      `<p style="padding:40px;font-family:var(--mono);color:var(--muted)">${I18N.t('contacto.error')}</p>`;
+    return;
+  }
+  _contactoData = data;
+  renderContacto(data);
+}
+
+document.addEventListener('aamf:langchange', () => {
+  updateToggleLabel();
+  if (_contactoData) renderContacto(_contactoData);
+});
 
 loadContacto();
 </script>
