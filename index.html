@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AAMF — Proyectos</title>
+<title data-i18n="meta.index.titulo">AAMF — Proyectos</title>
 <link rel="icon" type="image/png" href="https://i.ibb.co/vxPfSrHd/LOGO-MANZANO.png">
 <link rel="apple-touch-icon" href="https://i.ibb.co/vxPfSrHd/LOGO-MANZANO.png">
 
@@ -11,7 +11,7 @@
      Para cambiar de dominio: reemplaza la variable BASE_URL
      en las etiquetas og:url y twitter:url únicamente.
      ═══════════════════════════════════════════════════════════ -->
-<meta name="description" content="AAMF — Estudio de arquitectura con proyectos residenciales, comerciales y gastronómicos en Veracruz, México.">
+<meta name="description" content="AAMF — Estudio de arquitectura con proyectos residenciales, comerciales y gastronómicos en Veracruz, México." data-i18n-content="meta.index.descripcion">
 <meta name="author" content="AAMF">
 <meta name="theme-color" content="#f0ede8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)">
@@ -19,18 +19,19 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AAMF">
-<meta property="og:title" content="AAMF — Estudio de Arquitectura">
-<meta property="og:description" content="Portafolio de arquitectura: proyectos residenciales, comerciales y gastronómicos en Veracruz, México.">
+<meta property="og:title" content="AAMF — Estudio de Arquitectura" data-i18n-content="meta.index.ogTitulo">
+<meta property="og:description" content="Portafolio de arquitectura: proyectos residenciales, comerciales y gastronómicos en Veracruz, México." data-i18n-content="meta.index.ogDescripcion">
 <meta property="og:image" content="https://i.ibb.co/vxPfSrHd/LOGO-MANZANO.png">
 <meta property="og:url" content="https://iridescent-malasada-2c59e5.netlify.app/">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AAMF — Estudio de Arquitectura">
-<meta name="twitter:description" content="Portafolio de arquitectura: proyectos residenciales, comerciales y gastronómicos en Veracruz, México.">
+<meta name="twitter:title" content="AAMF — Estudio de Arquitectura" data-i18n-content="meta.index.ogTitulo">
+<meta name="twitter:description" content="Portafolio de arquitectura: proyectos residenciales, comerciales y gastronómicos en Veracruz, México." data-i18n-content="meta.index.ogDescripcion">
 <meta name="twitter:image" content="https://i.ibb.co/vxPfSrHd/LOGO-MANZANO.png">
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,200&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="i18n.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -166,6 +167,7 @@ html.dark .logo-img-light { opacity: 0; }
 html.dark .logo-img-dark  { opacity: 1; }
 .logo-text { font-family: var(--mono); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
 .logo-text span { color: var(--accent); }
+.search-bar { min-width: 0; }
 .search-bar input {
   background: transparent; border: none; border-bottom: 1px solid var(--border);
   padding: 4px 0; font-family: var(--mono); font-size: 12px; color: var(--fg);
@@ -185,6 +187,22 @@ html.dark .logo-img-dark  { opacity: 1; }
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .theme-toggle:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  cursor: pointer; user-select: none; white-space: nowrap;
+  background: var(--card-hover); border: 1px solid var(--border);
+  padding: 4px 8px; border-radius: 2px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lang-toggle:hover { border-color: var(--fg); }
+.lang-toggle .lang-opt { opacity: 0.45; transition: opacity 0.15s, color 0.15s; }
+html[lang="es"] .lang-toggle [data-lang-opt="es"],
+html[lang="en"] .lang-toggle [data-lang-opt="en"] { opacity: 1; color: var(--fg); font-weight: 500; }
+.lang-toggle .lang-sep { opacity: 0.3; }
+.lang-toggle:focus-visible,
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .header-nav { display: flex; gap: 24px; justify-content: flex-end; margin-right: 24px; }
 .nav-item {
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
@@ -454,6 +472,7 @@ footer { padding: 20px 32px; border-top: 1px solid var(--border); display: flex;
   .header-right { gap: 8px; }
   .search-bar input { width: 100%; font-size: 13px; }
   .theme-toggle { font-size: 9px; padding: 3px 7px; }
+  .lang-toggle { font-size: 9px; padding: 3px 6px; gap: 3px; }
 
   /* Layout principal — una sola columna */
   .main { grid-template-columns: 1fr; }
@@ -585,71 +604,72 @@ footer { padding: 20px 32px; border-top: 1px solid var(--border); display: flex;
     </div>
     <span class="logo-text" style="display:none;">AA<span>M</span>F</span>
   </div>
-  <div class="search-bar"><input type="text" placeholder="Buscar..." id="searchInput" oninput="filterProjects(this.value)"></div>
+  <div class="search-bar"><input type="text" placeholder="Buscar..." id="searchInput" oninput="filterProjects(this.value)" data-i18n-placeholder="index.buscar"></div>
   <nav class="header-nav">
-    <a class="nav-item" href="contacto.html">Contacto</a>
-    <a class="nav-item" href="perfil.html">Perfil</a>
+    <a class="nav-item" href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+    <a class="nav-item" href="perfil.html" data-i18n="nav.perfil">Perfil</a>
   </nav>
   <div class="header-right">
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar modo"></button>
-    <span class="header-index">índice</span>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar modo" data-i18n-aria-label="tema.cambiar"></button>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar a inglés"><span class="lang-opt" data-lang-opt="es">ES</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
+    <span class="header-index" data-i18n="indice.header">índice</span>
   </div>
 </header>
 
 <div class="main">
   <aside class="sidebar">
-    <nav><div class="nav-link active">Proyectos</div></nav>
+    <nav><div class="nav-link active" data-i18n="nav.proyectos">Proyectos</div></nav>
     <div class="sidebar-section">
-      <div class="sidebar-label">Año</div>
+      <div class="sidebar-label" data-i18n="filtros.anio">Año</div>
       <div id="yearFilters"></div>
-      <div class="nav-link" data-filter-year="">Todos</div>
+      <div class="nav-link" data-filter-year="" data-i18n="filtros.todos">Todos</div>
     </div>
     <div class="sidebar-section">
-      <div class="sidebar-label">Tipo</div>
-      <div class="nav-link" data-filter-type="residencial">Residencial</div>
-      <div class="nav-link" data-filter-type="comercial">Comercial</div>
-      <div class="nav-link" data-filter-type="gastronomia">Gastronomía</div>
-      <div class="nav-link" data-filter-type="">Todos</div>
-      <div class="nav-link" data-filter-clear style="color:var(--accent);margin-top:12px;">Limpiar</div>
+      <div class="sidebar-label" data-i18n="filtros.tipo">Tipo</div>
+      <div class="nav-link" data-filter-type="residencial" data-i18n="tipo.residencial">Residencial</div>
+      <div class="nav-link" data-filter-type="comercial" data-i18n="tipo.comercial">Comercial</div>
+      <div class="nav-link" data-filter-type="gastronomia" data-i18n="tipo.gastronomia">Gastronomía</div>
+      <div class="nav-link" data-filter-type="" data-i18n="filtros.todos">Todos</div>
+      <div class="nav-link" data-filter-clear style="color:var(--accent);margin-top:12px;" data-i18n="filtros.limpiar">Limpiar</div>
     </div>
   </aside>
 
   <main class="projects">
     <div class="filter-bar">
-      <button class="mobile-filter-toggle" id="filterToggle" onclick="toggleSidebar()">Filtros</button>
-      <button class="filter-btn active" data-view="grid">Red</button>
-      <button class="filter-btn" data-view="list">Lista</button>
-      <button class="mobile-type-chip chip-active" data-mobile-type="">Todos</button>
-      <button class="mobile-type-chip" data-mobile-type="residencial">Residencial</button>
-      <button class="mobile-type-chip" data-mobile-type="comercial">Comercial</button>
-      <button class="mobile-type-chip" data-mobile-type="gastronomia">Gastronomía</button>
+      <button class="mobile-filter-toggle" id="filterToggle" onclick="toggleSidebar()" data-i18n="filtros.filtros">Filtros</button>
+      <button class="filter-btn active" data-view="grid" data-i18n="vista.grid">Red</button>
+      <button class="filter-btn" data-view="list" data-i18n="vista.lista">Lista</button>
+      <button class="mobile-type-chip chip-active" data-mobile-type="" data-i18n="filtros.todos">Todos</button>
+      <button class="mobile-type-chip" data-mobile-type="residencial" data-i18n="tipo.residencial">Residencial</button>
+      <button class="mobile-type-chip" data-mobile-type="comercial" data-i18n="tipo.comercial">Comercial</button>
+      <button class="mobile-type-chip" data-mobile-type="gastronomia" data-i18n="tipo.gastronomia">Gastronomía</button>
     </div>
     <div class="project-counter" id="projectCounter"></div>
     <div class="projects-grid" id="projectsGrid">
       <!-- Tarjetas generadas dinámicamente desde /data/proyectos/ -->
-      <div style="padding:40px;font-family:var(--mono);font-size:11px;color:var(--muted);grid-column:1/-1;">
+      <div style="padding:40px;font-family:var(--mono);font-size:11px;color:var(--muted);grid-column:1/-1;" data-i18n="index.cargando">
         Cargando proyectos...
       </div>
     </div>
   </main>
 
   <aside class="index-panel">
-    <div class="index-label">Índice</div>
-    <div class="index-item bold">Año</div>
+    <div class="index-label" data-i18n="indice.titulo">Índice</div>
+    <div class="index-item bold" data-i18n="indice.anio">Año</div>
     <div id="yearIndex"></div>
-    <div class="index-item bold">Vista</div>
-    <div class="index-item" data-view="grid">Red</div>
-    <div class="index-item" data-view="list">Lista</div>
+    <div class="index-item bold" data-i18n="indice.vista">Vista</div>
+    <div class="index-item" data-view="grid" data-i18n="vista.grid">Red</div>
+    <div class="index-item" data-view="list" data-i18n="vista.lista">Lista</div>
   </aside>
 </div>
 
 <footer>
   <div style="font-family:var(--mono);font-size:13px;letter-spacing:-0.02em;font-weight:500;">AAMF</div>
   <div class="footer-mobile-nav">
-    <a class="footer-mobile-link" href="perfil.html">Perfil</a>
-    <a class="footer-mobile-link" href="contacto.html">Contacto</a>
+    <a class="footer-mobile-link" href="perfil.html" data-i18n="nav.perfil">Perfil</a>
+    <a class="footer-mobile-link" href="contacto.html" data-i18n="nav.contacto">Contacto</a>
   </div>
-  <div class="footer-copy">Alberto Manzano · Arquitecto · Veracruz, México · © 2026</div>
+  <div class="footer-copy" data-i18n="footer.copy">Alberto Manzano · Arquitecto · Veracruz, México · © 2026</div>
 </footer>
 
 <!-- WhatsApp flotante -->
@@ -658,7 +678,7 @@ footer { padding: 20px 32px; border-top: 1px solid var(--border); display: flex;
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
     <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.882l6.19-1.623A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-5.028-1.382l-.36-.214-3.733.979 1.003-3.624-.235-.373A9.77 9.77 0 0 1 2.182 12c0-5.418 4.4-9.818 9.818-9.818 5.418 0 9.818 4.4 9.818 9.818 0 5.418-4.4 9.818-9.818 9.818z"/>
   </svg>
-  Contacto
+  <span data-i18n="whatsapp.contacto">Contacto</span>
 </a>
 
 <!-- DETAIL OVERLAY -->
@@ -667,7 +687,7 @@ footer { padding: 20px 32px; border-top: 1px solid var(--border); display: flex;
     <div class="d-sidebar-chars" id="dSidebarChars">AAMF··········</div>
     <div class="d-sidebar-plus">+</div>
   </div>
-  <div class="d-right" onclick="closeDetail()"><span>indice ○</span></div>
+  <div class="d-right" onclick="closeDetail()"><span data-i18n="modal.indice">indice ○</span></div>
   <div class="d-close" onclick="closeDetail()">×</div>
   <div class="d-body">
     <div class="d-hero"><img id="dHeroImg" src="" alt=""></div>
@@ -676,11 +696,11 @@ footer { padding: 20px 32px; border-top: 1px solid var(--border); display: flex;
       <div class="d-title-loc" id="dTitleLoc">—</div>
     </div>
     <div class="d-meta">
-      <div class="d-meta-item"><span class="d-meta-label">Año</span><span class="d-meta-val" id="dYear">—</span></div>
-      <div class="d-meta-item"><span class="d-meta-label">Programa</span><span class="d-meta-val" id="dType">—</span></div>
-      <div class="d-meta-item"><span class="d-meta-label">Superficie</span><span class="d-meta-val" id="dArea">—</span></div>
-      <div class="d-meta-item"><span class="d-meta-label">Estado</span><span class="d-meta-val" id="dStatus">—</span></div>
-      <div class="d-meta-item" id="dColabWrap" style="display:none;"><span class="d-meta-label">Rol</span><span class="d-meta-val" id="dColab">—</span></div>
+      <div class="d-meta-item"><span class="d-meta-label" data-i18n="modal.anio">Año</span><span class="d-meta-val" id="dYear">—</span></div>
+      <div class="d-meta-item"><span class="d-meta-label" data-i18n="modal.programa">Programa</span><span class="d-meta-val" id="dType">—</span></div>
+      <div class="d-meta-item"><span class="d-meta-label" data-i18n="modal.superficie">Superficie</span><span class="d-meta-val" id="dArea">—</span></div>
+      <div class="d-meta-item"><span class="d-meta-label" data-i18n="modal.estado">Estado</span><span class="d-meta-val" id="dStatus">—</span></div>
+      <div class="d-meta-item" id="dColabWrap" style="display:none;"><span class="d-meta-label" data-i18n="modal.rol">Rol</span><span class="d-meta-val" id="dColab">—</span></div>
     </div>
     <div class="d-content" id="dContentStd">
       <img id="dImg2" src="" alt="" style="margin-bottom:24px;">
@@ -695,6 +715,8 @@ footer { padding: 20px 32px; border-top: 1px solid var(--border); display: flex;
 </div>
 
 <script>
+const I18N = window.AAMF_I18N;
+
 // ── Modo oscuro / claro ──────────────────────────────────────────────
 const safeStorage = {
   get(key) {
@@ -712,7 +734,7 @@ const safeStorage = {
   document.documentElement.classList.toggle('dark', isDark);
   document.documentElement.classList.toggle('light', !isDark);
   const btn = document.getElementById('themeToggle');
-  if (btn) btn.textContent = isDark ? '● oscuro' : '○ claro';
+  if (btn) btn.textContent = isDark ? I18N.t('tema.oscuro') : I18N.t('tema.claro');
   document.documentElement.classList.add('no-transition');
 })();
 
@@ -732,7 +754,7 @@ function toggleTheme() {
 function updateToggleLabel() {
   const btn = document.getElementById('themeToggle');
   if (!btn) return;
-  btn.textContent = document.documentElement.classList.contains('dark') ? '● oscuro' : '○ claro';
+  btn.textContent = document.documentElement.classList.contains('dark') ? I18N.t('tema.oscuro') : I18N.t('tema.claro');
 }
 let proyectos = [];
 let currentYear = '', currentType = '';
@@ -758,7 +780,7 @@ async function loadProyectos() {
   // 1. Leer el índice de slugs
   let slugs = [];
   try {
-    const idxRes = await fetch('data/proyectos/index.json');
+    const idxRes = await fetch(I18N.url('data/proyectos/index.json'));
     if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`); // BUG-2-1
     const idx = await idxRes.json();
     slugs = idx.slugs || [];
@@ -770,7 +792,7 @@ async function loadProyectos() {
   // 2. Cargar cada proyecto en paralelo
   const results = await Promise.all(
     slugs.map(slug =>
-      fetch(`data/proyectos/${slug}.json`)
+      fetch(I18N.url(`data/proyectos/${slug}.json`))
         .then(r => {
           if (!r.ok) throw new Error(`HTTP ${r.status}`); // BUG-2-1
           return r.json();
@@ -792,24 +814,21 @@ function renderGrid() {
   const grid = document.getElementById('projectsGrid');
   if (!grid) return; // BUG-2-7
 
-  grid.innerHTML = proyectos.map((p, i) => `
+  grid.innerHTML = proyectos.map((p, i) => {
+    const nombre = I18N.pick(p, 'nombre');
+    return `
     <div class="project-card"
       data-year="${escapeHtml(p.year)}"
       data-type="${escapeHtml(p.tipo)}"
       data-slug="${escapeHtml(p.slug)}"
       data-delay="${(i+1)*0.05}">
       <div class="project-img-wrap">
-        <img class="project-img" src="${escapeHtml(p.portada)}" loading="lazy" alt="${escapeHtml(p.nombre)}">
+        <img class="project-img" src="${escapeHtml(p.portada)}" loading="lazy" alt="${escapeHtml(nombre)}">
       </div>
-      <div class="project-name">${escapeHtml(p.nombre)}<span class="project-year">, ${Number(p.year) || ''}</span></div>
+      <div class="project-name">${escapeHtml(nombre)}<span class="project-year">, ${Number(p.year) || ''}</span></div>
     </div>
-  `).join('');
-
-  // BUG-2-6: delegación de eventos en lugar de onclick inline
-  grid.addEventListener('click', e => {
-    const card = e.target.closest('.project-card');
-    if (card) openDetail(card.dataset.slug);
-  });
+  `;
+  }).join('');
 
   // Apply animation-delay only in grid view via JS (not inline style)
   applyAnimationDelays();
@@ -940,7 +959,7 @@ function filterProjects(q) {
 function updateCounter(visible, total) {
   const el = document.getElementById('projectCounter');
   if (el) el.innerHTML = visible < total
-    ? `Mostrando <span>${visible}</span> de <span>${total}</span> proyectos` : '';
+    ? I18N.t('index.contador', { visible, total }) : '';
 }
 function filterYear(y) {
   // BUG-3-1: y llega como string desde dataset.filterYear directamente (sin Number())
@@ -1028,6 +1047,13 @@ function setView(view, btn) {
 }
 
 // ── Sidebar móvil ────────────────────────────────────────────────────
+function actualizarBotonFiltros() {
+  const sidebar = document.querySelector('.sidebar');
+  const btn = document.getElementById('filterToggle');
+  if (!sidebar || !btn) return;
+  btn.textContent = sidebar.classList.contains('open') ? I18N.t('filtros.cerrar') : I18N.t('filtros.filtros');
+}
+
 function toggleSidebar() {
   // BUG-3-5: null-checks en sidebar y btn antes de acceder a classList/textContent
   const sidebar = document.querySelector('.sidebar');
@@ -1035,7 +1061,7 @@ function toggleSidebar() {
   if (!sidebar || !btn) return;
   sidebar.classList.toggle('open');
   btn.classList.toggle('active');
-  btn.textContent = sidebar.classList.contains('open') ? 'Cerrar' : 'Filtros';
+  actualizarBotonFiltros();
 }
 
 // ── Galería ──────────────────────────────────────────────────────────
@@ -1048,16 +1074,16 @@ function buildGallery(el, imgs, p1, p2) {
   let html = '';
   if (n >= 10) {
     html = `
-      <p class="d-gallery-section-label">— OBRA TERMINADA</p>
+      <p class="d-gallery-section-label">${I18N.t('galeria.obraTerminada')}</p>
       <img class="d-gallery-img" src="${imgs[0]}" alt="">
       <img class="d-gallery-img" src="${imgs[1]}" alt="" style="margin-top:3px;">
       <p class="d-gallery-text">${p1}</p>
-      <p class="d-gallery-section-label">— PROCESO DE OBRA</p>
+      <p class="d-gallery-section-label">${I18N.t('galeria.procesoObra')}</p>
       <div class="d-gallery-grid2"><img src="${imgs[2]}" alt=""><img src="${imgs[3]}" alt=""></div>
       <div class="d-gallery-grid2" style="margin-top:3px;"><img src="${imgs[4]}" alt=""><img src="${imgs[5]}" alt=""></div>
       <div class="d-gallery-grid2" style="margin-top:3px;"><img src="${imgs[6]}" alt=""><img src="${imgs[7]}" alt=""></div>
       <p class="d-gallery-text">${p2}</p>
-      <p class="d-gallery-section-label">— PROYECTO Y RENDER</p>
+      <p class="d-gallery-section-label">${I18N.t('galeria.proyectoRender')}</p>
       <img class="d-gallery-img" src="${imgs[8]}" alt="">
       <img class="d-gallery-img" src="${imgs[9]}" alt="" style="margin-top:3px;">
       ${n > 10 ? `<img class="d-gallery-img" src="${imgs[10]}" alt="" style="margin-top:3px;">` : ''}
@@ -1086,25 +1112,17 @@ function buildGallery(el, imgs, p1, p2) {
 
 // ── Overlay detalle ──────────────────────────────────────────────────
 let _closeTimer = null; // BUG-4-5: guardar referencia del timer de closeDetail
+let _openSlug = null;
 
-function openDetail(slug) {
-  // BUG-4-5: cancelar timer pendiente de closeDetail() para evitar que
-  // restaure overflow:'' mientras el overlay ya está abierto de nuevo
-  if (_closeTimer) { clearTimeout(_closeTimer); _closeTimer = null; }
-  const p = proyectos.find(x => x.slug === slug);
-  if (!p) return;
-  const ov = document.getElementById('detailOverlay');
-  ov.scrollTop = 0;
-  ov.classList.add('is-open');
-  document.body.style.overflow = 'hidden';
-
+function renderDetail(p) {
+  const nombre = I18N.pick(p, 'nombre');
   document.getElementById('dHeroImg').src = p.portada;
-  document.getElementById('dTitleBig').textContent = p.nombre;
-  document.getElementById('dTitleLoc').textContent = p.ubicacion;
+  document.getElementById('dTitleBig').textContent = nombre;
+  document.getElementById('dTitleLoc').textContent = I18N.pick(p, 'ubicacion');
   document.getElementById('dYear').textContent = p.year;
-  document.getElementById('dType').textContent = p.programa;
+  document.getElementById('dType').textContent = I18N.pick(p, 'programa');
   document.getElementById('dArea').textContent = p.area;
-  document.getElementById('dStatus').textContent = p.estado;
+  document.getElementById('dStatus').textContent = I18N.catalogo('estados', p.estado);
 
   const colabWrap = document.getElementById('dColabWrap');
   const colabVal = document.getElementById('dColab');
@@ -1112,7 +1130,7 @@ function openDetail(slug) {
   if (c && c.activa) {
     const roles = Array.isArray(c.roles) ? c.roles : (c.rol ? [c.rol] : []);
     if (roles.length > 0) {
-      colabVal.textContent = roles.join(' · ');
+      colabVal.textContent = roles.map(r => I18N.catalogo('roles', r)).join(' · ');
       colabWrap.style.display = '';
     } else {
       colabWrap.style.display = 'none';
@@ -1121,7 +1139,7 @@ function openDetail(slug) {
     colabWrap.style.display = 'none';
   }
   document.getElementById('dSidebarChars').textContent =
-    p.nombre.replace(/[^A-Za-z]/g,'').toUpperCase().padEnd(14,'·').slice(0,14);
+    nombre.replace(/[^A-Za-z]/g,'').toUpperCase().padEnd(14,'·').slice(0,14);
 
   const galleryEl = document.getElementById('dGallery');
   const imgs = p.galeria || [];
@@ -1134,7 +1152,7 @@ function openDetail(slug) {
     document.getElementById('dImg5Wrap').style.display = 'none';
     galleryEl.style.display = '';
     galleryEl.innerHTML = ''; // limpiar residuos previos
-    buildGallery(galleryEl, imgs, p.descripcion_1 || '', p.descripcion_2 || ''); // BUG-4-2
+    buildGallery(galleryEl, imgs, I18N.pick(p, 'descripcion_1'), I18N.pick(p, 'descripcion_2')); // BUG-4-2
   } else {
     // Modo estándar (Corporativo Santander)
     const imagenes = p.imagenes || [];
@@ -1148,9 +1166,23 @@ function openDetail(slug) {
     document.getElementById('dImg4').src = imagenes[3] || '';
     document.getElementById('dImg5Wrap').style.display = imagenes[4] ? '' : 'none';
     document.getElementById('dImg5').src = imagenes[4] || '';
-    document.getElementById('dP1').textContent = p.descripcion_1 || '';
-    document.getElementById('dP2').textContent = p.descripcion_2 || '';
+    document.getElementById('dP1').textContent = I18N.pick(p, 'descripcion_1');
+    document.getElementById('dP2').textContent = I18N.pick(p, 'descripcion_2');
   }
+}
+
+function openDetail(slug) {
+  // BUG-4-5: cancelar timer pendiente de closeDetail() para evitar que
+  // restaure overflow:'' mientras el overlay ya está abierto de nuevo
+  if (_closeTimer) { clearTimeout(_closeTimer); _closeTimer = null; }
+  const p = proyectos.find(x => x.slug === slug);
+  if (!p) return;
+  _openSlug = p.slug;
+  const ov = document.getElementById('detailOverlay');
+  ov.scrollTop = 0;
+  ov.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  renderDetail(p);
 }
 
 function closeDetail() {
@@ -1168,14 +1200,20 @@ function closeDetail() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
 // ── Cargar datos de contacto (WhatsApp dinámico) ───────────────────
+let _telefonoContacto = '';
+
+function actualizarWhatsApp() {
+  const btn = document.getElementById('waBtn');
+  if (btn && _telefonoContacto) btn.href = I18N.urlWhatsApp(_telefonoContacto);
+}
+
 async function loadContactoWA() {
   try {
-    const res = await fetch('data/contacto.json');
+    const res = await fetch(I18N.url('data/contacto.json'));
     if (!res.ok) throw new Error(`HTTP ${res.status}`); // BUG-2-1
     const data = await res.json();
-    const waUrl = `https://wa.me/52${data.telefono}?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios.`;
-    const btn = document.getElementById('waBtn');
-    if (btn) btn.href = waUrl;
+    _telefonoContacto = data.telefono || '';
+    actualizarWhatsApp();
   } catch(e) {
     console.error('No se pudo cargar contacto.json para WhatsApp', e);
   }
@@ -1234,6 +1272,14 @@ function initEventListeners() {
       if (clearBtn) { clearFilters(); return; }
     });
   }
+  // Grid de proyectos: delegación de eventos UNA sola vez (renderGrid ya no re-registra)
+  const grid = document.getElementById('projectsGrid');
+  if (grid) {
+    grid.addEventListener('click', e => {
+      const card = e.target.closest('.project-card');
+      if (card) openDetail(card.dataset.slug);
+    });
+  }
 }
 
 // ── Inicializar ──────────────────────────────────────────────────────
@@ -1244,6 +1290,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initEventListeners();
   loadProyectos();    // BUG-2-2: dentro de DOMContentLoaded
   loadContactoWA();   // BUG-2-2: dentro de DOMContentLoaded
+});
+
+// ── Cambio de idioma: re-renderiza solo el contenido dinámico ────────
+document.addEventListener('aamf:langchange', () => {
+  updateToggleLabel();
+  actualizarBotonFiltros();
+  actualizarWhatsApp();
+  if (!proyectos.length) return;
+
+  renderGrid();
+  filterProjects(getSearchQuery()); // conserva búsqueda, filtros y contador
+
+  const ov = document.getElementById('detailOverlay');
+  if (_openSlug && ov && ov.classList.contains('is-open')) {
+    const p = proyectos.find(x => x.slug === _openSlug);
+    if (p) renderDetail(p); // conserva scroll y modal abierto
+  }
 });
 </script>
 <script>

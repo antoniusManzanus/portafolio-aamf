@@ -36,6 +36,7 @@
       'nav.perfil': 'Perfil',
 
       'indice.titulo': 'Índice',
+      'indice.header': 'índice',
       'indice.anio': 'Año',
       'indice.vista': 'Vista',
 
@@ -115,6 +116,7 @@
       'nav.perfil': 'Profile',
 
       'indice.titulo': 'Index',
+      'indice.header': 'index',
       'indice.anio': 'Year',
       'indice.vista': 'View',
 
