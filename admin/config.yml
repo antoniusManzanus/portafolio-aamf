@@ -3,10 +3,13 @@
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # LOCAL (localhost):
-#   local_backend: true hace que el CMS escriba en los archivos locales
+#   local_backend hace que el CMS escriba en los archivos locales
 #   en lugar de pushear a GitHub en cada Save. Requiere que `decap-server`
 #   esté corriendo (lo inicia iniciar.bat automáticamente).
 #   No se necesita autenticación.
+#   Se usa el puerto 8082 (y no el 8081 por defecto) porque el 8081 puede
+#   estar ocupado por otro servicio del equipo (p. ej. Jenkins); si el
+#   proxy no se detecta, el CMS cae al login de producción de Netlify.
 #
 # PRODUCCIÓN (Netlify):
 #   Fuera de localhost, local_backend es ignorado y el CMS usa git-gateway.
@@ -16,7 +19,8 @@
 #   Invitar usuarios en la sección Identity del dashboard de Netlify.
 # ─────────────────────────────────────────────────────────────────────────────
 
-local_backend: true
+local_backend:
+  url: http://localhost:8082/api/v1
 
 backend:
   name: git-gateway

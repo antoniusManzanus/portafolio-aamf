@@ -70,7 +70,18 @@ if !ERRORLEVEL! NEQ 0 (
 
 :: -- 4. Iniciar decap-server (proxy local para el CMS) --
 echo.
-echo [4/5] Iniciando decap-server (puerto 8081, solo local)...
+echo [4/5] Verificando puerto 8082 para decap-server...
+powershell -NoProfile -Command "if (Get-NetTCPConnection -State Listen -LocalPort 8082 -ErrorAction SilentlyContinue) { exit 1 }"
+if !ERRORLEVEL! EQU 1 (
+  echo.
+  echo  ERROR: el puerto 8082 ya esta ocupado por otro programa.
+  echo  Cierra ese programa o cambia el puerto en iniciar.bat y admin\config.yml.
+  echo.
+  pause
+  exit /b 1
+)
+echo [4/5] Iniciando decap-server (puerto 8082, solo local)...
+set "PORT=8082"
 set "BIND_HOST=127.0.0.1"
 start "Decap Server" cmd /k "npx decap-server"
 
