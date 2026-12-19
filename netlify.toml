@@ -9,6 +9,10 @@
 #
 # `NPM_FLAGS = "--version"` hace que el auto-install de Netlify sea un no-op:
 # npm imprime su versión y termina de inmediato.
+#
+# Si algún día se agrega un build real (generador de sitio, plugins de
+# Netlify, etc.), hay que quitar o ajustar `command` y `NPM_FLAGS`; ver
+# correcciones.md, Punto 8 ("Implicaciones y notas para el futuro").
 
 [build]
   command = "echo 'Sitio estatico: no requiere build'"
@@ -16,3 +20,67 @@
 
 [build.environment]
   NPM_FLAGS = "--version"
+
+# ─── Ocultar archivos internos del sitio público ──────────────────────────
+# `publish = "."` publica la raíz del repositorio completa. Estas rutas son
+# solo para uso local o documentación interna y no deben servirse en el sitio.
+# `force = true` es necesario porque el archivo existe en disco: sin él,
+# Netlify sirve el archivo estático antes de evaluar la regla (shadowing).
+#
+# NO bloquear /admin/* (Decap CMS carga /admin/config.yml y
+# /admin/vendor/decap-cms/ en tiempo de ejecución), /data/* ni las páginas
+# públicas. GitHub Pages no aplica estas reglas (se mantiene como respaldo).
+
+[[redirects]]
+  from = "/server.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/publicar.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/iniciar.bat"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/correcciones.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/instructivo-de-uso.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
