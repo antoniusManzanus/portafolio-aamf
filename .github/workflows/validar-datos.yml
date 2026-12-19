@@ -1,0 +1,26 @@
+name: Validar datos
+
+# Validación no bloqueante: no hay branch protection, así que el push
+# directo de server.js (/api/push) sigue funcionando igual. Si algo falla,
+# queda visible en la pestaña Actions de GitHub.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validar datos y vendor del CMS
+        run: node scripts/validar-datos.js
