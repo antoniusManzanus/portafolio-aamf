@@ -206,6 +206,45 @@ antes de publicar nada.
 > verán en la vista previa (ver Parte 3), pero puedes seguir editando
 > el resto del contenido sin problema.
 
+### 2.2.1 Editar la versión en inglés (campos EN)
+
+El sitio tiene un botón **ES | EN** en la esquina superior derecha (junto
+al botón de modo claro/oscuro). Al pulsarlo cambia todo el sitio —textos
+de interfaz, proyectos, perfil y contacto— y recuerda tu preferencia en
+ese navegador. Para compartir un enlace que abra directamente en inglés,
+agrega `?lang=en` al final de la dirección (por ejemplo
+`https://iridescent-malasada-2c59e5.netlify.app/?lang=en`).
+
+En el panel del CMS, cada texto que se muestra al visitante tiene su
+pareja en inglés etiquetada como **(EN)**:
+
+- **Proyectos:** Nombre del proyecto (EN) *(opcional; si lo dejas vacío se
+  usa el nombre en español)*, Ubicación (EN), Programa (EN), Descripción 1
+  (EN) y Descripción 2 (EN).
+- **Perfil:** Título / Rol (EN), Síntesis profesional (EN), Rol (EN) de
+  cada experiencia y Título (EN) / Ubicación (EN) de cada formación.
+- **Contacto:** Título / Rol (EN), Ubicación (EN) y Descripción breve (EN).
+
+Reglas prácticas:
+
+- **Llena primero el texto en español y luego su (EN).** Si falta un texto
+  en inglés, el sitio muestra el español como respaldo para que nunca se
+  vea vacío; aun así, conviene completarlo.
+- **No hace falta crear campos nuevos para el tipo, el estado, los roles de
+  colaboración ni las áreas de práctica**: se traducen automáticamente
+  desde `i18n.js`. Lo mismo ocurre con la palabra "Actualidad" en los
+  períodos de experiencia, que en inglés se muestra como "Present".
+- En los textos en inglés puedes escribir directamente acentos y
+  caracteres especiales (por ejemplo `Veracruz, Mexico` sin acento o
+  `México` con acento, según prefieras).
+- Si agregas un valor nuevo al catálogo de **Tipo**, **Estado**, **Roles**
+  de colaboración o **Áreas de práctica**, hay que añadir su traducción en
+  `i18n.js`; la validación (`npm run validar-datos` y GitHub Actions)
+  avisa si falta.
+- Por ahora la versión en inglés vive en la misma dirección que la
+  española (el botón cambia el idioma en el sitio). Las direcciones
+  propias `/en/` con `hreflang` quedan para una Fase 2.
+
 ### 2.3 Ver la vista previa (sin publicar)
 
 Abre otra pestaña en tu navegador y ve a **http://localhost:3000**. Ahí
@@ -324,6 +363,20 @@ intentó instalar dependencias de Node. El proyecto ya incluye un archivo
 `netlify.toml` que lo evita, así que basta con **Retry deploy → Clear cache
 and deploy site** (o volver a publicar desde `publicar.html`). No hay nada
 que corregir en tu computadora.
+
+**Al cambiar a inglés alguna parte se queda en español**
+Revisa que el campo correspondiente tenga su versión (EN) en el CMS. Si
+falta, el sitio usa el español como respaldo. Para localizar qué falta,
+abre una terminal en la carpeta del proyecto y ejecuta
+`npm run validar-datos`; también puedes revisar la pestaña **Actions** de
+GitHub después de publicar, donde se listan los campos pendientes.
+
+**¿Cómo comparto el sitio en inglés?**
+Pulsa el botón **ES | EN** y copia la dirección: al estar en inglés la URL
+incluye `?lang=en`. También puedes agregar `?lang=en` manualmente al final
+de cualquier página (`index.html?lang=en`, `perfil.html?lang=en`,
+`contacto.html?lang=en`). Para regresar a español, pulsa de nuevo el botón
+o usa `?lang=es`.
 
 ---
 

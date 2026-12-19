@@ -699,3 +699,94 @@ Riesgos que se aceptan deliberadamente:
   actualizar solo cuando haga falta.
 - GitHub Pages y Netlify publican el mismo `main`; `og:url` apunta a Netlify
   como URL oficial.
+
+---
+
+## Anexo — Sitio bilingüe ES/EN (Fase 1)
+
+**Objetivo.** Ofrecer el portafolio en español e inglés mediante un botón
+`ES | EN` en el encabezado, sin depender de servicios de traducción en
+tiempo de ejecución ni de APIs de pago, y manteniendo el sitio 100 %
+estático (`publish = "."` en Netlify y GitHub Pages).
+
+**Enfoque elegido.** Traducción curada guardada en el propio proyecto:
+
+- **Datos (`data/`):** campos `_en` junto a los campos en español en los
+  mismos JSON (`nombre_en` opcional, `ubicacion_en`, `programa_en`,
+  `descripcion_1_en`, `descripcion_2_en` en proyectos; `titulo_en`,
+  `sintesis_en`, `rol_en` por experiencia, `titulo_en` y `ubicacion_en`
+  por formación en perfil; `titulo_en`, `ubicacion_en`, `descripcion_en`
+  en contacto). Si falta un `_en`, `pick()` devuelve el texto en español.
+- **Catálogos fijos:** `estado`, `tipo` visible, roles de colaboración,
+  áreas de práctica y la palabra "Actualidad" de los períodos se traducen
+  en `i18n.js` (`CATALOGOS` y `periodo()`), sin duplicarlos en cada JSON.
+- **Interfaz:** `i18n.js` (raíz, sin dependencias, envuelto en IIFE y
+  expuesto como `window.AAMF_I18N`) contiene el diccionario `es`/`en` y
+  traduce el DOM estático con `data-i18n`, `data-i18n-html`,
+  `data-i18n-placeholder`, `data-i18n-aria-label`, `data-i18n-content` y
+  `data-i18n-title`. Las plantillas dinámicas usan `AAMF_I18N.t()`,
+  `pick()` y `catalogo()`.
+- **Estado y URL:** el idioma inicial se resuelve en este orden:
+  `?lang=es|en` → `localStorage['aamf-lang']` → `<html lang>` → `es`.
+  Al alternar se actualiza `<html lang>`, `localStorage`, título/metadatos
+  y la URL (`?lang=en` en Fase 1 para enlaces compartibles), y se emite
+  `aamf:langchange` para que cada página vuelva a pintar su contenido
+  dinámico conservando filtros, búsqueda, vista y modal abierto.
+- **Navegación y CMS:** las fichas de Decap CMS incluyen los campos `(EN)`
+  en las colecciones de proyectos, perfil y contacto; el CMS conserva los
+  campos al guardar. `server.js` y `sincronizarIndex()` no requirieron
+  cambios porque los JSON siguen en las mismas rutas y `index.json` solo
+  lista slugs.
+- **Accesibilidad y móvil:** el botón `ES | EN` tiene `aria-label` y
+  `title` traducidos, área de foco visible y ajuste de tamaño en `≤768px`.
+  El botón de tema claro/oscuro también traduce sus etiquetas.
+- **404:** `404.html` usa un script inline mínimo (sin `i18n.js`) para
+  mostrarse en inglés o español según `?lang`, `localStorage` o
+  `navigator.language`; así no depende de rutas relativas que fallarían
+  al servirse desde una URL inexistente.
+
+**Validación.** `scripts/validar-datos.js` ahora:
+
+- exige el campo `_en` cuando el texto en español tiene contenido (excepto
+  `nombre_en`, opcional);
+- valida estructura y campos EN de `data/perfil.json` y
+  `data/contacto.json`;
+- comprueba que `tipo`, `estado`, roles y áreas usados existan en
+  `CATALOGOS` de `i18n.js`;
+- verifica paridad de claves entre `DICCIONARIO.es` y `DICCIONARIO.en`.
+
+Se ejecuta con `npm run validar-datos` y en GitHub Actions
+(`.github/workflows/validar-datos.yml`), sin bloquear el push directo.
+
+**Archivos nuevos / modificados (Fase 1):**
+
+- `i18n.js` (nuevo)
+- `data/proyectos/*.json` (9), `data/perfil.json`, `data/contacto.json`
+- `admin/config.yml`
+- `scripts/validar-datos.js`
+- `index.html`, `perfil.html`, `contacto.html`, `404.html`
+- `instructivo-de-uso.md`, `correcciones.md`
+
+**Pruebas realizadas.** `npm run validar-datos`, `node --check i18n.js`,
+compilación de los scripts inline y QA automatizado con Chrome headless
+sobre un servidor local: carga inicial ES, cambio a EN, persistencia en
+`localStorage`, prioridad de `?lang=`, filtro activo conservado al cambiar
+idioma, modal abierto actualizado sin cerrarse, perfil y contacto en ambos
+idiomas, 404 bilingüe y enlaces de WhatsApp por idioma.
+
+**Riesgos y mantenimiento.**
+
+- **Texto en inglés desactualizado:** si se edita el español y no el
+  `_en`, el sitio sigue mostrando el inglés anterior; la validación avisa
+  cuando falta, pero no cuando quedó obsoleto. Mitigación: revisar ambos
+  campos al editar en el CMS y ejecutar `npm run validar-datos`.
+- **Traducción curada:** los textos en inglés son un borrador redactado
+  para revisión del propietario; conviene validar nombres propios y
+  términos técnicos antes de considerarlos definitivos.
+- **SEO en Fase 1:** el inglés se traduce en el cliente; los buscadores
+  indexan el HTML estático en español y no hay URLs `/en/` ni `hreflang`
+  todavía. Queda planificado como Fase 2.
+- **`i18n.js` es público:** no contiene secretos, solo diccionarios y
+  catálogos. Las reglas 404 de `netlify.toml` no lo bloquean.
+- Sin costo recurrente, sin dependencias npm nuevas y sin cambios en
+  `netlify.toml` ni en el flujo de publicación.
