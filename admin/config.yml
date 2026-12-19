@@ -63,10 +63,21 @@ collections:
         widget: string
         hint: "En mayúsculas. Ej: CORPORATIVO SANTANDER"
 
+      - label: Nombre del proyecto (EN)
+        name: nombre_en
+        widget: string
+        required: false
+        hint: "Versión en inglés del nombre. Si se deja vacío se usa el nombre en español."
+
       - label: Ubicación
         name: ubicacion
         widget: string
         hint: "Ej: VERACRUZ · MÉXICO"
+
+      - label: Ubicación (EN)
+        name: ubicacion_en
+        widget: string
+        hint: "Ej: VERACRUZ · MEXICO"
 
       - label: Año
         name: year
@@ -113,6 +124,11 @@ collections:
         name: programa
         widget: string
         hint: "Ej: Residencial · Vivienda Unifamiliar"
+
+      - label: Programa (EN)
+        name: programa_en
+        widget: string
+        hint: "Ej: Residential · Single-Family Home"
 
       - label: Superficie
         name: area
@@ -181,10 +197,20 @@ collections:
         widget: text
         hint: "Primer párrafo descriptivo del proyecto"
 
+      - label: Descripción 1 (EN)
+        name: descripcion_1_en
+        widget: text
+        hint: "Versión en inglés del primer párrafo descriptivo."
+
       - label: Descripción 2
         name: descripcion_2
         widget: text
         hint: "Segundo párrafo descriptivo del proyecto"
+
+      - label: Descripción 2 (EN)
+        name: descripcion_2_en
+        widget: text
+        hint: "Versión en inglés del segundo párrafo descriptivo."
 
   # Corrección Punto 3 (ver correcciones.md): esta colección se oculta
   # porque no tiene efecto real. server.js regenera data/proyectos/index.json
@@ -223,8 +249,10 @@ collections:
         fields:
           - { label: Nombre completo, name: nombre, widget: string }
           - { label: Título / Rol, name: titulo, widget: string, hint: "Ej: Arquitecto" }
+          - { label: Título / Rol (EN), name: titulo_en, widget: string, hint: "Ej: Architect" }
           - { label: URL de foto, name: foto, widget: string, hint: "URL directa de la imagen de perfil" }
           - { label: Síntesis profesional, name: sintesis, widget: text, hint: "Párrafo breve de presentación. 2-3 oraciones." }
+          - { label: Síntesis profesional (EN), name: sintesis_en, widget: text, hint: "Versión en inglés de la síntesis profesional." }
           - label: Áreas de práctica
             name: areas
             widget: list
@@ -241,16 +269,19 @@ collections:
             fields:
               - { label: Empresa, name: empresa, widget: string }
               - { label: Rol, name: rol, widget: string, hint: "Ej: Proyectista / Supervisor de Obra" }
-              - { label: Período, name: periodo, widget: string, hint: "Ej: 2019 – Actualidad" }
+              - { label: Rol (EN), name: rol_en, widget: string, hint: "Ej: Designer / Construction Supervisor" }
+              - { label: Período, name: periodo, widget: string, hint: "Ej: 2019 – Actualidad (en inglés 'Actualidad' se muestra como 'Present')" }
           - label: Formación académica
             name: formacion
             widget: list
             collapsed: false
             fields:
               - { label: Título, name: titulo, widget: string }
+              - { label: Título (EN), name: titulo_en, widget: string, hint: "Ej: Bachelor's Degree in Architecture" }
               - { label: Institución, name: institucion, widget: string }
               - { label: Período, name: periodo, widget: string, hint: "Ej: 2009 – 2011" }
               - { label: Ubicación, name: ubicacion, widget: string, hint: "Ej: Veracruz, México" }
+              - { label: Ubicación (EN), name: ubicacion_en, widget: string, hint: "Ej: Veracruz, Mexico" }
           - label: Herramientas / Software
             name: herramientas
             widget: list
@@ -270,10 +301,13 @@ collections:
         fields:
           - { label: Nombre completo, name: nombre, widget: string }
           - { label: Título / Rol, name: titulo, widget: string, hint: "Ej: Arquitecto" }
+          - { label: Título / Rol (EN), name: titulo_en, widget: string, hint: "Ej: Architect" }
           - { label: Teléfono / WhatsApp, name: telefono, widget: string, hint: "Solo números, sin código de país. Ej: 2291274812" }
           - { label: Correo electrónico, name: correo, widget: string }
           - { label: Ubicación, name: ubicacion, widget: string, hint: "Ej: Veracruz, México" }
+          - { label: Ubicación (EN), name: ubicacion_en, widget: string, hint: "Ej: Veracruz, Mexico" }
           - { label: Descripción breve, name: descripcion, widget: text }
+          - { label: Descripción breve (EN), name: descripcion_en, widget: text, hint: "Versión en inglés de la descripción breve." }
           - label: Redes sociales
             name: redes
             widget: list

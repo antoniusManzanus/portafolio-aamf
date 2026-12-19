@@ -1,10 +1,12 @@
 {
   "descripcion_2": "omo parte de la ampliación del programa arquitectónico, se incorporó un área social y recreativa exterior con alberca, así como un gimnasio privado. Estos nuevos espacios articulan la convivencia con el bienestar físico, enriqueciendo la experiencia cotidiana y elevando el nivel de confort de la residencia.",
+  "descripcion_2_en": "As part of the expansion of the architectural program, an outdoor social and recreational area with a swimming pool was incorporated, along with a private gym. These new spaces bring together social life and physical well-being, enriching everyday experience and raising the residence's level of comfort.",
   "colaboracion": {
     "activa": false
   },
   "estado": "Proyecto",
   "nombre": "CASA HABITACION - COSTA DE ORO",
+  "nombre_en": "COSTA DE ORO RESIDENCE",
   "area": "260 M2 ",
   "tipo": "residencial",
   "galeria": [
@@ -20,6 +22,9 @@
   "year": 2024,
   "portada": "https://i.ibb.co/6Jqw2PK1/Imagen-de-Chat-GPT-9-dic-2026-23-00-00-1.png",
   "programa": "VIVIENDA RESIDENCIAL",
+  "programa_en": "RESIDENTIAL HOUSING",
   "ubicacion": "COSTA DE ORO",
-  "descripcion_1": "Proyecto de remodelación y ampliación integral de vivienda unifamiliar de 260 m², ubicada en Costa de Oro. La intervención optimiza y renueva la estructura existente para integrar espacios modernos, funcionales y con mayor amplitud, adaptándose a las necesidades actuales de habitabilidad y confort sin perder la esencia residencial del entorno."
+  "ubicacion_en": "COSTA DE ORO",
+  "descripcion_1": "Proyecto de remodelación y ampliación integral de vivienda unifamiliar de 260 m², ubicada en Costa de Oro. La intervención optimiza y renueva la estructura existente para integrar espacios modernos, funcionales y con mayor amplitud, adaptándose a las necesidades actuales de habitabilidad y confort sin perder la esencia residencial del entorno.",
+  "descripcion_1_en": "A comprehensive renovation and expansion project for a 260 m² single-family home located in Costa de Oro. The intervention optimizes and renews the existing structure to integrate modern, functional, more spacious areas that adapt to today's needs for livability and comfort without losing the residential character of the surroundings."
 }

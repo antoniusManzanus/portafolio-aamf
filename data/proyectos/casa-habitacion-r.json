@@ -1,8 +1,11 @@
 {
   "nombre": "CASA HABITACIÓN R",
+  "nombre_en": "R RESIDENCE",
   "ubicacion": "LOMAS DEL SOL · VERACRUZ",
+  "ubicacion_en": "LOMAS DEL SOL · VERACRUZ",
   "tipo": "residencial",
   "programa": "Residencial · Vivienda Unifamiliar",
+  "programa_en": "Residential · Single-Family Home",
   "area": "280 m²",
   "estado": "Construido",
   "portada": "https://i.ibb.co/Mk1zMV43/1.jpg",
@@ -19,7 +22,9 @@
     "https://i.ibb.co/Y4cy0QwZ/11.jpg"
   ],
   "descripcion_1": "Vivienda unifamiliar de dos niveles desarrollada en el fraccionamiento Lomas del Sol, Veracruz. La composición volumétrica se articula mediante la yuxtaposición de prismas de concreto aparente y acabado liso en color blanco, resolviendo el programa habitacional en una superficie aproximada de 280 m². La fachada principal exhibe la contundencia estructural del proyecto: un gran volumen superior en voladizo domina la composición, revestido parcialmente en madera de cedro, mientras que la planta baja se ancla visualmente mediante un muro de mampostería en piedra laja.",
+  "descripcion_1_en": "A two-story single-family home developed in the Lomas del Sol neighborhood of Veracruz. The volumetric composition is articulated through the juxtaposition of exposed-concrete and smooth white-finished prisms, resolving the residential program within an approximate area of 280 m². The main façade displays the project's structural boldness: a large cantilevered upper volume dominates the composition, partially clad in cedar wood, while the ground floor is visually anchored by a masonry wall of flagstone.",
   "descripcion_2": "El proceso constructivo evidencia la complejidad técnica implícita en el sistema estructural de marcos de concreto armado. El voladizo del segundo nivel —elemento protagónico del proyecto— fue resuelto mediante trabes pretensadas de concreto que garantizan la estabilidad sin apoyos intermedios. Los renders de proyecto ilustran la intención formal original, con el manejo cromático de los volúmenes y la integración del área exterior ajardinada.",
+  "descripcion_2_en": "The construction process reveals the technical complexity inherent in the reinforced-concrete frame structural system. The second-floor cantilever—the project's defining element—was resolved using prestressed concrete beams that guarantee stability without intermediate supports. The project renderings illustrate the original formal intent, with the chromatic treatment of the volumes and the integration of the landscaped outdoor area.",
   "year": 2011,
   "colaboracion": {
     "activa": false,

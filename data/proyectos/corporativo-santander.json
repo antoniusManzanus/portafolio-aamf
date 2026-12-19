@@ -1,8 +1,11 @@
 {
   "nombre": "CORPORATIVO SANTANDER",
+  "nombre_en": "SANTANDER CORPORATE BUILDING",
   "ubicacion": "VERACRUZ · MÉXICO",
+  "ubicacion_en": "VERACRUZ · MEXICO",
   "tipo": "comercial",
   "programa": "Comercial · Corporativo / Banco",
+  "programa_en": "Commercial · Corporate / Bank",
   "area": "9.200 m²",
   "estado": "Construido",
   "year": 2024,
@@ -15,7 +18,9 @@
     "https://i.ibb.co/b5YKD9mX/5.jpg"
   ],
   "descripcion_1": "Edificio de 5 niveles conformado por 2 sótanos de estacionamiento (127 y 123 cajones respectivamente), planta baja, y cinco niveles superiores destinados al uso bancario y corporativo de Banco Santander, así como local comercial Fantasías Miguel. Niveles: Sótano 2: -6.60 M · Sótano 1: -3.30 M · Planta baja: +0.00 M · Primer nivel: +4.40 M · Segundo nivel: +8.80 M · Tercer nivel: +13.20 M · Cuarto nivel: +17.60 M · Quinto nivel: +22.00 M · Terraza: +26.40 M.",
+  "descripcion_1_en": "A five-story building comprising two parking basements (127 and 123 spaces respectively), a ground floor, and five upper levels intended for the banking and corporate use of Banco Santander, as well as the Fantasías Miguel retail space. Levels: Basement 2: -6.60 M · Basement 1: -3.30 M · Ground floor: +0.00 M · First level: +4.40 M · Second level: +8.80 M · Third level: +13.20 M · Fourth level: +17.60 M · Fifth level: +22.00 M · Terrace: +26.40 M.",
   "descripcion_2": "Las fachadas están generadas por medio de módulos fabricados con estructura de acero y recubrimiento de DenGlass, con módulos en esquina y remate de módulo con bota aguas. Fachada integral de cristal LowE. Los accesos a estacionamiento se realizan a través de 2 rampas distintas con un 15% de pendiente sobre Av. Américas. Planta baja: 1,195.66 m² repartida en 33 cajones, 3 de ellos para discapacitados.",
+  "descripcion_2_en": "The façades are formed by modules fabricated with a steel structure and DenGlass cladding, with corner modules and module caps finished with flashing. Full LowE glass façade. Parking access is provided through two separate ramps with a 15% slope on Av. Américas. Ground floor: 1,195.66 m² divided into 33 parking spaces, 3 of them for people with disabilities.",
   "colaboracion": {
     "activa": true,
     "roles": [

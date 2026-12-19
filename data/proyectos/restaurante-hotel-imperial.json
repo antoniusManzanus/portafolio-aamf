@@ -1,8 +1,11 @@
 {
   "nombre": "RESTAURANTE BAR — HOTEL IMPERIAL",
+  "nombre_en": "RESTAURANT BAR — HOTEL IMPERIAL",
   "ubicacion": "CENTRO HISTÓRICO · VERACRUZ",
+  "ubicacion_en": "HISTORIC CENTER · VERACRUZ",
   "tipo": "gastronomia",
   "programa": "Gastronomía · Diseño Interior / Hotel",
+  "programa_en": "Hospitality · Interior Design / Hotel",
   "area": "1.200 m²",
   "estado": "Proyecto",
   "portada": "https://i.ibb.co/rfvRNmKR/1.jpg",
@@ -16,7 +19,9 @@
     "https://i.ibb.co/HpRzwYz3/8.jpg"
   ],
   "descripcion_1": "Proyecto de diseño interior para el restaurante bar del Hotel Imperial, ubicado en el Centro Histórico de Veracruz. El programa integra área de comedor, barra, lobby y habitaciones bajo un concepto náutico que dialoga con la tradición portuaria de la ciudad. Los materiales seleccionados —madera, latón y textiles naturales— evocan la elegancia del período histórico del inmueble.",
+  "descripcion_1_en": "An interior design project for the restaurant bar of the Hotel Imperial, located in the Historic Center of Veracruz. The program integrates a dining area, bar, lobby and guest rooms under a nautical concept that engages with the city's port tradition. The selected materials—wood, brass and natural textiles—evoke the elegance of the building's historic period.",
   "descripcion_2": "La intervención respeta la volumetría y los elementos patrimoniales del edificio mientras introduce un lenguaje contemporáneo en los acabados y el mobiliario. La iluminación cálida y controlada refuerza la atmósfera íntima del restaurante, concebido para una experiencia gastronómica de alta categoría en un entorno de valor histórico.",
+  "descripcion_2_en": "The intervention respects the volumetry and heritage elements of the building while introducing a contemporary language in the finishes and furniture. The warm, controlled lighting reinforces the intimate atmosphere of the restaurant, conceived for a high-end dining experience in a setting of historic value.",
   "year": 2009,
   "colaboracion": {
     "activa": true,

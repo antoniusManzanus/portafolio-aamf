@@ -1,10 +1,13 @@
 {
   "nombre": "Alberto Antonio Manzano Fonseca",
   "titulo": "Arquitecto",
+  "titulo_en": "Architect",
   "telefono": "2291274812",
   "correo": "albert_95@msn.com",
   "ubicacion": "Veracruz, México",
+  "ubicacion_en": "Veracruz, Mexico",
   "descripcion": "Estudio de arquitectura con enfoque en proyectos residenciales, comerciales y de hospitalidad en Veracruz, México.",
+  "descripcion_en": "Architecture studio focused on residential, commercial and hospitality projects in Veracruz, Mexico.",
   "redes": [
     {
       "nombre": "LinkedIn",

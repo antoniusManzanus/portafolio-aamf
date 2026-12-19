@@ -1,8 +1,10 @@
 {
   "nombre": "Alberto Antonio Manzano Fonseca",
   "titulo": "Arquitecto",
+  "titulo_en": "Architect",
   "foto": "https://i.ibb.co/1thCYwzg/image.png",
   "sintesis": "Arquitecto con más de 15 años de experiencia en diseño, supervisión y ejecución de obra. Con base en Veracruz, México, desarrolla proyectos residenciales, comerciales y gastronómicos con especial atención a la integración estructural, la precisión técnica y la identidad del lugar.",
+  "sintesis_en": "Architect with more than 15 years of experience in design, construction supervision and project execution. Based in Veracruz, Mexico, he develops residential, commercial and hospitality projects with special attention to structural integration, technical precision and the identity of place.",
   "areas": [
     "Residencial",
     "Comercial",
@@ -14,46 +16,56 @@
     {
       "empresa": "CAHUE Arquitectura",
       "rol": "Proyectista / Supervisor de Obra",
+      "rol_en": "Designer / Construction Supervisor",
       "periodo": "2019 – Actualidad"
     },
     {
       "empresa": "COEPSA",
       "rol": "Residente Técnico / Supervisor de Obra",
+      "rol_en": "Technical Site Supervisor / Construction Supervisor",
       "periodo": "2017 – 2019"
     },
     {
       "empresa": "IDICON",
       "rol": "Residente de Obra",
+      "rol_en": "Site Supervisor",
       "periodo": "2014 – 2017"
     },
     {
       "empresa": "Parametric Studio",
       "rol": "Proyectista / Supervisor de Obra",
+      "rol_en": "Designer / Construction Supervisor",
       "periodo": "2012 – 2014"
     },
     {
       "empresa": "NOVASPATIUM",
       "rol": "Proyectista",
+      "rol_en": "Designer",
       "periodo": "2011 – 2012"
     },
     {
       "empresa": "PREDESA",
       "rol": "Proyectista",
+      "rol_en": "Designer",
       "periodo": "2008 – 2011"
     }
   ],
   "formacion": [
     {
       "titulo": "Maestría en Diseño Arquitectónico y Bioclimatismo",
+      "titulo_en": "Master's Degree in Architectural Design and Bioclimatism",
       "institucion": "Universidad Cristóbal Colón",
       "periodo": "2009 – 2011",
-      "ubicacion": "Veracruz, México"
+      "ubicacion": "Veracruz, México",
+      "ubicacion_en": "Veracruz, Mexico"
     },
     {
       "titulo": "Licenciatura en Arquitectura",
+      "titulo_en": "Bachelor's Degree in Architecture",
       "institucion": "Universidad Cristóbal Colón",
       "periodo": "2004 – 2008",
-      "ubicacion": "Veracruz, México"
+      "ubicacion": "Veracruz, México",
+      "ubicacion_en": "Veracruz, Mexico"
     }
   ],
   "herramientas": [

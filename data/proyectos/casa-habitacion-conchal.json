@@ -1,8 +1,11 @@
 {
   "nombre": "CASA HABITACIÓN CONCHAL",
+  "nombre_en": "CONCHAL RESIDENCE",
   "ubicacion": "EL CONCHAL · VERACRUZ",
+  "ubicacion_en": "EL CONCHAL · VERACRUZ",
   "tipo": "residencial",
   "programa": "Residencial · Vivienda Unifamiliar",
+  "programa_en": "Residential · Single-Family Home",
   "area": "240 m²",
   "estado": "Construido",
   "portada": "https://i.ibb.co/YVGYyb6/1.jpg",
@@ -19,7 +22,9 @@
     "https://i.ibb.co/BHsGJ2Bz/11.jpg"
   ],
   "descripcion_1": "Vivienda unifamiliar de dos niveles emplazada en la localidad de El Conchal, Veracruz. La propuesta arquitectónica explora la tensión entre masa y vacío mediante la superposición de volúmenes prismáticos de concreto aparente, donde el segundo nivel avanza en voladizo sobre la planta baja generando un espacio de sombra que articula la transición entre el exterior y el acceso principal.",
+  "descripcion_1_en": "A two-story single-family home located in El Conchal, Veracruz. The architectural proposal explores the tension between mass and void through the superimposition of exposed-concrete prismatic volumes, with the second floor cantilevering over the ground floor to create a shaded space that articulates the transition between the exterior and the main entrance.",
   "descripcion_2": "El proceso constructivo se desarrolló enteramente en concreto armado con muros de tabique recocido aplanados. La escalera interior, resuelta en madera de cedro rojo con zancas de acero estructural, constituye el elemento escultórico central. El lenguaje formal sobrio y la paleta de materiales sin revestimientos superfluos reflejan una arquitectura de carácter brutalista adaptada al clima cálido-húmedo del Golfo de México.",
+  "descripcion_2_en": "The construction process was carried out entirely in reinforced concrete with plastered fired-brick walls. The interior staircase, crafted from red cedar wood with structural steel stringers, serves as the central sculptural element. The restrained formal language and material palette, free of superfluous cladding, reflect a brutalist architecture adapted to the warm, humid climate of the Gulf of Mexico.",
   "year": 2012,
   "colaboracion": {
     "activa": false,

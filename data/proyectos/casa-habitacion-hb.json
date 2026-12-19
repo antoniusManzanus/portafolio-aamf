@@ -1,5 +1,6 @@
 {
   "descripcion_2": "La planta alta reúne tres recámaras adicionales, cada una con su propio baño y vestidor, distribuidas alrededor de un pasillo central que conecta con una terraza en el segundo nivel. Uno de los espacios integra además un pequeño estudio o rincón de trabajo, pensado para quienes necesitan un lugar propio dentro del hogar.\n\nLos acabados en madera y piedra se repiten en ambos niveles, dando continuidad visual y calidez a toda la casa. El resultado es una vivienda de cuatro recámaras que se adapta a distintos ritmos de vida: espacios abiertos para compartir, y rincones privados para descansar.",
+  "descripcion_2_en": "The upper floor brings together three additional bedrooms, each with its own bathroom and walk-in closet, arranged around a central hallway that connects to a second-floor terrace. One of the spaces also includes a small study or work nook, designed for those who need a place of their own within the home.\n\nThe wood and stone finishes are repeated on both levels, giving visual continuity and warmth to the entire house. The result is a four-bedroom home that adapts to different rhythms of life: open spaces for sharing and private corners for resting.",
   "colaboracion": {
     "activa": false,
     "roles": [
@@ -8,6 +9,7 @@
   },
   "estado": "En construcción",
   "nombre": "CASA HABITACION HB",
+  "nombre_en": "HB RESIDENCE",
   "area": "240 M2",
   "tipo": "residencial",
   "galeria": [
@@ -28,6 +30,9 @@
   "year": 2025,
   "portada": "https://i.ibb.co/9Hw5hzZW/EXT-01.png",
   "programa": "VIVIENDA UNIFAMILIAR",
+  "programa_en": "SINGLE-FAMILY HOME",
   "ubicacion": "VERACRUZ, VER",
-  "descripcion_1": "Una casa que respira contigo\n\nEn planta baja, la vida social se despliega sin barreras: cocina con isla de mármol negro, comedor y sala integrados en un solo espacio bañado de luz natural, con acceso directo a terraza y jardín. Una recámara en este nivel —con baño y closet propios— ofrece la flexibilidad de recibir visitas o descansar sin subir escaleras. Dos cajones de estacionamiento y un jardín delantero con palmeras completan el acceso a la vivienda."
+  "ubicacion_en": "VERACRUZ, VER.",
+  "descripcion_1": "Una casa que respira contigo\n\nEn planta baja, la vida social se despliega sin barreras: cocina con isla de mármol negro, comedor y sala integrados en un solo espacio bañado de luz natural, con acceso directo a terraza y jardín. Una recámara en este nivel —con baño y closet propios— ofrece la flexibilidad de recibir visitas o descansar sin subir escaleras. Dos cajones de estacionamiento y un jardín delantero con palmeras completan el acceso a la vivienda.",
+  "descripcion_1_en": "A house that breathes with you\n\nOn the ground floor, social life unfolds without barriers: a kitchen with a black marble island, dining room and living room integrated into a single space bathed in natural light, with direct access to the terrace and garden. A bedroom on this level—with its own bathroom and closet—offers the flexibility to host guests or rest without climbing stairs. Two parking spaces and a front garden with palm trees complete the approach to the home."
 }

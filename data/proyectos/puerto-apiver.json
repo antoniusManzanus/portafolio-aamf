@@ -1,5 +1,6 @@
 {
   "descripcion_2": "Operación Portuaria de Alta Capacidad: Ilustra una dársena protegida por un gran rompeolas donde operan simultáneamente múltiples buques portacontenedores mediante grúas pórtico y amplios patios automatizados.\n\nConectividad Multimodal: Destaca la conexión directa entre los muelles, el transporte terrestre y las vías ferroviarias (a la derecha) para agilizar la logística de mercancías hacia el interior del país.\n\nSustentabilidad e Integración Urbana: Muestra la incorporación de energía limpia (paneles solares en las naves) y una transición ordenada entre la infraestructura industrial, las áreas verdes perimetrales y la zona costera de Veracruz.",
+  "descripcion_2_en": "High-Capacity Port Operations: Illustrates a basin protected by a large breakwater where multiple container ships operate simultaneously using gantry cranes and extensive automated yards.\n\nMultimodal Connectivity: Highlights the direct connection between the docks, land transport and railway lines (on the right) to streamline freight logistics toward the country's interior.\n\nSustainability and Urban Integration: Shows the incorporation of clean energy (solar panels on the sheds) and an orderly transition between the industrial infrastructure, the perimeter green areas and the coastal zone of Veracruz.",
   "colaboracion": {
     "activa": false,
     "roles": [
@@ -8,6 +9,7 @@
   },
   "estado": "Proyecto",
   "nombre": "PUERTO APIVER",
+  "nombre_en": "APIVER PORT",
   "area": "2,140,000 m²",
   "tipo": "master-planning",
   "galeria": [
@@ -22,6 +24,9 @@
   "year": 2012,
   "portada": "https://i.ibb.co/HDqTxvPY/Imagen-de-Chat-GPT-9-dic-2026-22-32-52-3.png",
   "programa": "INDUSTRIAL",
+  "programa_en": "INDUSTRIAL",
   "ubicacion": "VERACRUZ",
-  "descripcion_1": "3D fotorrealista visualiza la modernización y expansión de la terminal portuaria de Veracruz (APIVER), mostrando de forma clara su capacidad operativa y su integración con la ciudad."
+  "ubicacion_en": "VERACRUZ",
+  "descripcion_1": "3D fotorrealista visualiza la modernización y expansión de la terminal portuaria de Veracruz (APIVER), mostrando de forma clara su capacidad operativa y su integración con la ciudad.",
+  "descripcion_1_en": "A photorealistic 3D rendering visualizes the modernization and expansion of the Port of Veracruz terminal (APIVER), clearly showing its operational capacity and its integration with the city."
 }
