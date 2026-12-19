@@ -1,0 +1,128 @@
+name: Traducir contenido EN
+
+# Traduce automáticamente los campos _en vacíos o desactualizados cuando se
+# publican cambios en data/. El modelo Argos Translate se ejecuta SOLO en el
+# runner de GitHub Actions; no se instala en la computadora del editor ni se
+# usa en el sitio publicado. Los textos traducidos se comitean en los JSON.
+#
+# Para una ejecución manual de prueba (sin guardar cambios), usa
+# "Run workflow" con simular = true.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Simular sin guardar ni publicar cambios'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traducir-en
+  cancel-in-progress: false
+
+jobs:
+  traducir:
+    # Evita reprocesar el commit que genera este mismo workflow.
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message || '', '[skip-traducir]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'scripts/requirements-traduccion.txt'
+
+      - name: Instalar motor local de traducción
+        run: pip install -r scripts/requirements-traduccion.txt
+
+      - name: Restaurar modelo local (caché)
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/share/argos-translate
+            ~/.local/cache/argos-translate
+          key: ${{ runner.os }}-argos-es-en-${{ hashFiles('scripts/requirements-traduccion.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-argos-es-en-
+
+      - name: Traducir campos EN pendientes
+        env:
+          PYTHON: python
+          ARGOS_DEVICE_TYPE: cpu
+          ARGOS_COMPUTE_TYPE: float32
+          SIMULAR: ${{ github.event.inputs.simular || 'false' }}
+        run: |
+          if [ "$SIMULAR" = "true" ]; then
+            node scripts/traducir-en.js --dry-run
+          else
+            node scripts/traducir-en.js
+          fi
+
+      - name: Validar datos
+        if: ${{ github.event_name == 'push' || github.event.inputs.simular != 'true' }}
+        run: node scripts/validar-datos.js
+
+      - name: Guardar y publicar traducciones
+        if: ${{ github.event_name == 'push' || github.event.inputs.simular != 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for intento in 1 2 3; do
+            cambios="$(git status --porcelain -- data)"
+            if [ -f scripts/estado-traduccion.json ]; then
+              cambios="${cambios}$(git status --porcelain -- scripts/estado-traduccion.json)"
+            fi
+
+            if [ -z "$cambios" ]; then
+              echo "Sin cambios que publicar."
+              exit 0
+            fi
+
+            git add -- data
+            if [ -f scripts/estado-traduccion.json ]; then
+              git add -- scripts/estado-traduccion.json
+            fi
+            if git diff --cached --quiet; then
+              echo "Sin cambios que publicar."
+              exit 0
+            fi
+
+            git commit -m "Actualiza traducciones EN [skip-traducir]"
+
+            if git push origin HEAD:main; then
+              echo "Traducciones publicadas."
+              exit 0
+            fi
+
+            echo "El push fue rechazado; reintentando sobre origin/main (intento ${intento}/3)..."
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/traducir-en.js
+            node scripts/validar-datos.js
+          done
+
+          echo "No se pudo publicar después de 3 intentos." >&2
+          exit 1

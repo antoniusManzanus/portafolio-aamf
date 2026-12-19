@@ -876,3 +876,154 @@ y con `?lang=`, y móvil a 390 px sin desbordes en las páginas `/en/`.
   para título, descripción, interfaz y metadatos, pero el listado de
   proyectos/perfil/contacto depende de JavaScript; una pre-generación
   completa requeriría un build real.
+
+---
+
+## Anexo — Traducción automática ES→EN (Fase 3)
+
+**Objetivo.** Reducir el trabajo manual de traducir cada campo `_en` sin
+introducir un servicio externo en producción: al publicar cambios en
+`data/`, un GitHub Action traduce los campos pendientes con un modelo
+local (Argos Translate), guarda el resultado en los mismos JSON y hace un
+commit automático. Netlify y GitHub Pages siguen sirviendo archivos
+estáticos, sin build ni llamadas a APIs desde el navegador.
+
+### Arquitectura y flujo
+
+1. El editor guarda en Decap CMS (en local o en producción) y publica en
+   `main`. Si edita en local, el push lo hace `server.js`; en producción lo
+   hace Git Gateway.
+2. `.github/workflows/traducir-en.yml` se dispara con cambios en
+   `data/**` (y manualmente con `workflow_dispatch`, con opción
+   `simular`). Ignora commits con `[skip-traducir]`.
+3. El workflow instala Python 3.12 + `argostranslate==1.11.0`, restaura de
+   caché el paquete del modelo y ejecuta `scripts/traducir-en.js`.
+4. El script recorre proyectos, perfil y contacto; decide qué campos
+   necesitan traducción; llama por lotes a `scripts/motor-traduccion.py`
+   (Argos ES→EN); aplica glosario, mayúsculas y saltos de párrafo; y
+   escribe los `_en` y el estado.
+5. Corre `node scripts/validar-datos.js`; si pasa, hace commit
+   `Actualiza traducciones EN [skip-traducir]` y push a `main`.
+6. Netlify y GitHub Pages publican el nuevo commit. Mientras el Action
+   termina, el sitio muestra el español como respaldo.
+
+**Campos incluidos.** Proyectos: `ubicacion`, `programa`,
+`descripcion_1`, `descripcion_2`. Perfil: `titulo`, `sintesis`,
+`experiencia[].rol`, `formacion[].titulo`, `formacion[].ubicacion`.
+Contacto: `titulo`, `ubicacion`, `descripcion`. No se traducen nombres de
+proyectos/personas, empresas, instituciones, software, URLs, fechas ni
+catálogos fijos; los nombres de proyecto (`nombre_en`) son opcionales y
+manuales.
+
+### Reglas de estado y protección de traducciones
+
+- `scripts/estado-traduccion.json` guarda por campo un `fuenteHash` (hash
+  SHA-256 del español). Los campos traducidos automáticamente añaden un
+  `salidaHash` (hash del inglés generado); los curados se marcan con
+  `manual: true` para vigilar si cambia su español sin tocarlos.
+- **EN vacío o ausente:** se traduce y se registra en el estado.
+- **EN generado automáticamente y sin editar:** si cambia el español, se
+  vuelve a traducir; si no cambia, no se llama al motor.
+- **EN existente sin seguimiento** (las traducciones curadas actuales o
+  cualquier EN escrito a mano): se conserva intacto y se registra su
+  `fuenteHash` como línea base. Si el español cambia, se avisa en el
+  resumen para revisión manual y se actualiza la línea base.
+- **EN editado a mano después de una traducción automática:** al no
+  coincidir con `salidaHash`, pasa a considerarse curado (`manual: true`)
+  y no se sobrescribe.
+- **EN vaciado:** vuelve al flujo automático.
+- Si el motor falla, devuelve una traducción vacía o altera un término
+  protegido, el script aborta **sin escribir archivos**; el Action falla y
+  el sitio conserva la versión anterior.
+- Si el español no cambia pero se edita otro archivo, no se traduce nada.
+- El estado se limpia de campos/archivos que ya no existen.
+
+### Glosario y formato
+
+- `scripts/glosario-en.json` define `terminos` (preferencias como
+  `Gastronomía → Hospitality`, `Supervisor de Obra → Construction
+  Supervisor`, `Estudio de arquitectura → Architecture studio`) y
+  `noTraducir` (nombres propios como `Veracruz`, `APIVER` o empresas).
+- En campos cortos se aplica coincidencia exacta; en textos largos los
+  términos se sustituyen por marcadores `ZQXTERM…QXZ` antes de enviarlos
+  al motor y se restauran después. Si el motor altera un marcador, se
+  cancela la ejecución.
+- Se conservan los saltos de línea y se respeta el estilo todo en
+  mayúsculas (`VERACRUZ · MÉXICO` → `VERACRUZ · MEXICO`).
+- Si un segmento está formado solo por términos del glosario o signos, se
+  resuelve sin llamar al motor.
+
+### Motor local y compatibilidad
+
+- `scripts/motor-traduccion.py` recibe `{"textos": [...]}` por stdin y
+  devuelve `{"traducciones": [...]}` por stdout; los diagnósticos salen por
+  stderr. Instala el paquete `es→en` desde el índice oficial de Argos si
+  no está en caché.
+- `ARGOS_DEVICE_TYPE=cpu` y `ARGOS_COMPUTE_TYPE=float32`: con
+  `compute_type=auto` en CPU, CTranslate2 devolvió texto corrupto en las
+  pruebas; con `float32` la salida es correcta.
+- Con PyTorch ≥ 2.6, Stanza (dependencia de Argos) falla al cargar sus
+  modelos antiguos con `weights_only=True`. El helper envuelve `torch.load`
+  para permitir `weights_only=False` únicamente con los modelos descargados
+  del índice oficial de Argos. Si se actualiza Argos/PyTorch, conviene
+  revisar si este ajuste sigue siendo necesario.
+- El workflow cachea `~/.local/share/argos-translate` y
+  `~/.local/cache/argos-translate` (clave basada en
+  `scripts/requirements-traduccion.txt`) y usa `cache: pip` de
+  `setup-python`. En un repositorio público, los runners estándar de
+  GitHub Actions no consumen minutos pagados.
+- No se añadió ninguna dependencia al sitio ni a Netlify: Python/Argos
+  solo existen en el runner (o en un entorno local opcional para
+  `npm run traducir-en`).
+
+### Archivos nuevos / modificados (Fase 3)
+
+- `.github/workflows/traducir-en.yml` (nuevo)
+- `scripts/traducir-en.js` (nuevo)
+- `scripts/motor-traduccion.py` (nuevo)
+- `scripts/glosario-en.json` (nuevo)
+- `scripts/estado-traduccion.json` (nuevo, estado inicial vacío)
+- `scripts/requirements-traduccion.txt` (nuevo)
+- `package.json` (`traducir-en`)
+- `.gitignore` (`__pycache__/`, `*.pyc`)
+- `instructivo-de-uso.md`, `correcciones.md`
+
+### Pruebas realizadas
+
+- `node --check scripts/traducir-en.js`, `py_compile` del helper,
+  `npm run validar-datos` y validación de sintaxis YAML del workflow.
+- Pruebas de orquestación con motor simulado y fixture temporal: campo
+  vacío, campo ausente, EN curado intacto, cambio de español con EN
+  automático, EN editado a mano (sin sobrescritura y con aviso al cambiar
+  el español), EN vaciado, simulación sin escritura, fallo del motor,
+  marcador alterado y conservación de párrafos/mayúsculas/glosario.
+- Prueba real con Argos Translate 1.11.0 en una copia temporal del
+  proyecto (paquete es→en en caché): se vaciaron campos de un proyecto y
+  de contacto y el script generó inglés, actualizó solo los campos
+  pendientes y dejó intactos los 46 EN existentes; una segunda pasada
+  reportó “Sin campos EN pendientes”.
+- Pendiente tras el push: validar el workflow en GitHub Actions (instalación
+  de dependencias, caché y ejecución real en el runner).
+
+### Riesgos y mantenimiento
+
+- **Calidad de traducción:** Argos es un borrador revisable, inferior a un
+  traductor comercial; el glosario y la edición manual lo mejoran. Las
+  traducciones curadas existentes nunca se sobrescriben.
+- **Doble despliegue:** cada publicación con textos nuevos puede generar
+  un deploy con respaldo en español y otro con la traducción; es esperado.
+- **Carrera con otros pushes:** el Action usa `concurrency` y reintenta
+  hasta 3 veces sobre `origin/main` si el push es rechazado.
+- **Permisos:** el workflow necesita `contents: write`. Si en el futuro se
+  activa protección de rama, habrá que permitir al bot de Actions o usar
+  un token adecuado. El marcador `[skip-traducir]` evita bucles.
+- **Repositorio privado:** si deja de ser público, los minutos de Actions
+  pueden entrar en la cuota del plan; el workflow fallaría sin afectar al
+  sitio.
+- **Caché del modelo:** la primera ejecución sin caché tarda más; si se
+  cambia la versión de `argostranslate` o el modelo, revisar la clave de
+  caché y las pruebas.
+- **Catálogos fijos:** agregar un valor nuevo a Tipo, Estado, Roles o Áreas
+  sigue requiriendo su traducción en `i18n.js`; la validación lo detecta.
+- **Plantillas e interfaz:** si se cambia HTML o `i18n.js`, sigue siendo
+  necesario `npm run generar-en`; la Fase 3 no altera ese flujo.

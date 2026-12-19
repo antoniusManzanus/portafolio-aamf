@@ -238,11 +238,41 @@ pareja en inglés etiquetada como **(EN)**:
   cada experiencia y Título (EN) / Ubicación (EN) de cada formación.
 - **Contacto:** Título / Rol (EN), Ubicación (EN) y Descripción breve (EN).
 
+**Traducción automática al publicar.** No necesitas traducir a mano: si
+dejas vacío un campo **(EN)** y publicas, GitHub Actions ejecuta un
+traductor automático y guarda el inglés en el mismo JSON. El modelo se
+ejecuta en los servidores de GitHub, **no en tu computadora**; no tienes
+que instalar nada adicional.
+
+- Si editas en local, la traducción se genera **después** de pulsar
+  "Publicar" (Parte 2.5). En la vista previa local verás el español como
+  respaldo hasta que termine el proceso.
+- La primera traducción puede tardar unos minutos porque GitHub descarga
+  el modelo; las siguientes son más rápidas.
+- **Revisa el inglés generado.** Si corriges un campo (EN) a mano, esa
+  versión se conserva y no se sobrescribe.
+- Si cambias el español de un texto que se había traducido automáticamente,
+  su inglés se actualiza solo. Si el inglés ya lo habías corregido a mano,
+  no se toca y el resumen del Action muestra un aviso para revisarlo.
+- Para pedir una nueva traducción de un campo, bórralo (déjalo vacío) y
+  publica de nuevo.
+- El **Nombre del proyecto (EN)** no se traduce automáticamente: los
+  nombres propios se conservan. Si quieres una versión en inglés, escríbela
+  tú.
+- El vocabulario preferido (por ejemplo `Hospitality`, `Site Supervisor`
+  o `Present`) está en `scripts/glosario-en.json`.
+- Para ver el resultado o un error, entra a GitHub → pestaña **Actions** →
+  **Traducir contenido EN**. Desde ahí también puedes lanzarlo a mano con
+  **Run workflow** y `simular = true` para probar sin guardar cambios.
+- No edites a mano `scripts/estado-traduccion.json`: lo usa el sistema para
+  recordar qué campos fueron automáticos y cuáles corregiste tú.
+
 Reglas prácticas:
 
-- **Llena primero el texto en español y luego su (EN).** Si falta un texto
-  en inglés, el sitio muestra el español como respaldo para que nunca se
-  vea vacío; aun así, conviene completarlo.
+- **Escribe primero el texto en español; el (EN) puede quedarse vacío.**
+  Si falta un texto en inglés (por ejemplo porque el Action aún no
+  termina), el sitio muestra el español como respaldo para que nunca se
+  vea vacío.
 - **No hace falta crear campos nuevos para el tipo, el estado, los roles de
   colaboración ni las áreas de práctica**: se traducen automáticamente
   desde `i18n.js`. Lo mismo ocurre con la palabra "Actualidad" en los
@@ -298,6 +328,12 @@ envío.
    "✅ Publicado correctamente."
 4. Netlify (el servicio que aloja el sitio en internet) detecta el
    cambio automáticamente y actualiza el sitio público en unos minutos.
+5. Si la publicación creó o cambió textos en español con campos **(EN)**
+   vacíos o traducidos automáticamente, GitHub Actions ejecutará
+   **Traducir contenido EN** y hará un segundo commit con el inglés.
+   Después Netlify y GitHub Pages vuelven a publicar. Durante esos minutos
+   el sitio puede mostrar el español como respaldo en esos textos; puedes
+   seguir el avance en la pestaña **Actions** de GitHub.
 
 ### 2.6 Terminar la sesión
 
@@ -382,11 +418,26 @@ and deploy site** (o volver a publicar desde `publicar.html`). No hay nada
 que corregir en tu computadora.
 
 **Al cambiar a inglés alguna parte se queda en español**
-Revisa que el campo correspondiente tenga su versión (EN) en el CMS. Si
-falta, el sitio usa el español como respaldo. Para localizar qué falta,
-abre una terminal en la carpeta del proyecto y ejecuta
-`npm run validar-datos`; también puedes revisar la pestaña **Actions** de
-GitHub después de publicar, donde se listan los campos pendientes.
+Si acabas de publicar, espera a que termine el Action **Traducir contenido
+EN** y recarga con `Ctrl + F5`. Mientras tanto el sitio usa el español
+como respaldo. Si sigue faltando, entra a GitHub → **Actions** →
+**Traducir contenido EN**: ahí verás el resumen de campos procesados o, si
+algo falló, el error. También puedes ejecutar `npm run validar-datos` en
+la carpeta del proyecto para listar los campos pendientes.
+
+**Corregí un texto en inglés, ¿se sobrescribirá?**
+No. Cualquier campo (EN) existente o editado a mano se considera curado y
+el traductor automático no lo toca. Si después cambias el español de ese
+mismo campo, el Action te avisará en el resumen para que revises el inglés.
+Si quieres que se traduzca de nuevo, borra el campo (EN), guarda y publica.
+
+**La traducción automática falló o no se ejecutó**
+El sitio sigue funcionando con el español como respaldo; no se pierde
+contenido. Revisa GitHub → **Actions** → **Traducir contenido EN** y abre
+el último run para ver el error. Puedes volver a ejecutarlo con **Re-run
+jobs**. Si el problema es de vocabulario o de un término concreto, revisa
+`scripts/glosario-en.json`. No necesitas instalar Python ni el modelo en tu
+computadora.
 
 **¿Cómo comparto el sitio en inglés?**
 Pulsa el botón **ES | EN** y copia la dirección: la versión en inglés vive
@@ -420,6 +471,8 @@ CMS, no debería aparecer este aviso.
 | **Pull / Sincronizar** | Traer a tu computadora los cambios que ya están en GitHub (por ejemplo, los que hiciste desde otro equipo). |
 | **CMS (Decap CMS)** | El panel visual (`/admin/`) donde editas el contenido sin tocar código. |
 | **Servidor local** | El programa (`server.js`) que corre en tu computadora y te permite ver el sitio y publicar cambios. |
+| **GitHub Actions** | Tareas automáticas que se ejecutan en los servidores de GitHub; ahí corre la traducción automática. |
+| **JSON** | Archivo de texto con los datos del sitio (proyectos, perfil, contacto) que edita el CMS. |
 
 ---
 

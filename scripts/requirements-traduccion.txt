@@ -1,0 +1,3 @@
+# Dependencias del motor local de traducción (solo GitHub Actions / uso
+# manual en desarrollo). El sitio publicado no las usa.
+argostranslate==1.11.0

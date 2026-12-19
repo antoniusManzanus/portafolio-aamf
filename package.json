@@ -8,6 +8,7 @@
     "vendorizar-cms": "node scripts/vendorizar-cms.js",
     "verificar-vendor": "node scripts/verificar-vendor.js",
     "generar-en": "node scripts/generar-en.js",
+    "traducir-en": "node scripts/traducir-en.js",
     "validar-datos": "node scripts/validar-datos.js",
     "postinstall": "node scripts/vendorizar-cms.js"
   },

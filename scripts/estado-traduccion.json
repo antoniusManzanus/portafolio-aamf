@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "campos": {
+    "data/proyectos/1930-brewing-co.json#ubicacion": {
+      "fuenteHash": "c24f0ee69821be4626b50bfdc54c6d3519abfea001ecf68e1f6f98a81eea8947",
+      "manual": true
+    },
+    "data/proyectos/1930-brewing-co.json#programa": {
+      "fuenteHash": "11d2cf189efb10051e781b4c7e5a5ceb7a6dc93a7159d499a091f0f56315d14e",
+      "manual": true
+    },
+    "data/proyectos/1930-brewing-co.json#descripcion_1": {
+      "fuenteHash": "3a4038beec8a253853f4887eeca7db9f9f174200d5cbc89ebc6d43af3b40e2dc",
+      "manual": true
+    },
+    "data/proyectos/1930-brewing-co.json#descripcion_2": {
+      "fuenteHash": "d29b2a792fe1035901b527c206f5b053b2a1b709c326ca54af02a35fd7b452a1",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-conchal.json#ubicacion": {
+      "fuenteHash": "b5212309fcfddaab1d65e40b901210abf0b1522d2170d502688b38bc623e6a05",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-conchal.json#programa": {
+      "fuenteHash": "358788f4b407c0d15faf8db131a7c58dd91f24aca5e8e20347414e7e557a3fd8",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-conchal.json#descripcion_1": {
+      "fuenteHash": "c49dc9dc8122d0bafd7bad3400136d8a9208a70ef6252b452bb16fd5ee941e05",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-conchal.json#descripcion_2": {
+      "fuenteHash": "49ccec6522fd8332bdf0acd548d1caf3e9e34042996a5ce6c3f7a601d954b829",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-costa-de-oro.json#ubicacion": {
+      "fuenteHash": "a14a2c7f7bf862e96bfc9e9a61b06b188a4eab54e76d73867d83a6160013525c",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-costa-de-oro.json#programa": {
+      "fuenteHash": "4851302ceb064b1b38fa3ee80b6e38ea0b9a8be253c91cf288a41108f0be598c",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-costa-de-oro.json#descripcion_1": {
+      "fuenteHash": "e70558c38cf8c75190ad31e9b4a086542a3cbb7e596fc8c8eb75290f026eadd3",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-costa-de-oro.json#descripcion_2": {
+      "fuenteHash": "52cf4d168a81c423dab50d1ab53db3333d3c463da053fec1d03434d59d8f4033",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-hb.json#ubicacion": {
+      "fuenteHash": "319804c5c52184db75ba4fff0832b02cebf62687a1c4e025d375681064a043e2",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-hb.json#programa": {
+      "fuenteHash": "db6a60069fe5d3b77f413dcf11b6693dc308039a0fecc03ff361b01b8fe428d8",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-hb.json#descripcion_1": {
+      "fuenteHash": "0df50bbafbe75d6638eb90c9d7cf8293cb8d643dea208fe69f01e59ec9a526b3",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-hb.json#descripcion_2": {
+      "fuenteHash": "982aefebdf4d4aea51b9f98742168df4c48b4f30d7712ccd7805aff305de5807",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-mv.json#ubicacion": {
+      "fuenteHash": "0e636d25812e957bacb11440859e64e135d7d7f70c700a0cb4eb423955f7b0e9",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-mv.json#programa": {
+      "fuenteHash": "358788f4b407c0d15faf8db131a7c58dd91f24aca5e8e20347414e7e557a3fd8",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-mv.json#descripcion_1": {
+      "fuenteHash": "07314de9827ec386de0662a35e5770f0b5ef71bf701a2c5b19aa2a34fae59c5c",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-mv.json#descripcion_2": {
+      "fuenteHash": "8c6b28b81e611d7e85bb3352f0f6251c54ab4d391901ae4a9b91f07e540db01b",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-r.json#ubicacion": {
+      "fuenteHash": "d0c855f1f3a1f003225d1b37d3ec57e20f53f46d058abc273d88ee83578f8ec5",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-r.json#programa": {
+      "fuenteHash": "358788f4b407c0d15faf8db131a7c58dd91f24aca5e8e20347414e7e557a3fd8",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-r.json#descripcion_1": {
+      "fuenteHash": "c38007d27e7be9de11d71a54359dd43fc6643cc663884f2fee6c1297bb50614f",
+      "manual": true
+    },
+    "data/proyectos/casa-habitacion-r.json#descripcion_2": {
+      "fuenteHash": "8f228bf6df60c93293478e78944060366754a8aaa8225c9d31da8a247b754c3f",
+      "manual": true
+    },
+    "data/proyectos/corporativo-santander.json#ubicacion": {
+      "fuenteHash": "c24f0ee69821be4626b50bfdc54c6d3519abfea001ecf68e1f6f98a81eea8947",
+      "manual": true
+    },
+    "data/proyectos/corporativo-santander.json#programa": {
+      "fuenteHash": "8cc6fd38f62bf79e8266ec5375ce46bd5ea8e1a00e455901d37005c9ed0ac2b8",
+      "manual": true
+    },
+    "data/proyectos/corporativo-santander.json#descripcion_1": {
+      "fuenteHash": "a5435f10c8345776df7eb5dc17731a75a181cf127eb03a8fbb541626c1895161",
+      "manual": true
+    },
+    "data/proyectos/corporativo-santander.json#descripcion_2": {
+      "fuenteHash": "2be266d4aaa862bb8edc17499f6946967c56acba7260f6095a3c2bf39e99ee9a",
+      "manual": true
+    },
+    "data/proyectos/puerto-apiver.json#ubicacion": {
+      "fuenteHash": "abc4551e0d496769334524bba67442624cb8b83ce165a649b0984bf11aab0efc",
+      "manual": true
+    },
+    "data/proyectos/puerto-apiver.json#programa": {
+      "fuenteHash": "fde749e55980be1b356f552a3a2a719cf1a9264da000226a08d6d206b503370c",
+      "manual": true
+    },
+    "data/proyectos/puerto-apiver.json#descripcion_1": {
+      "fuenteHash": "6aec0d46fdf302eed9950affd75cc76e0c1a8c98276f2f6647421d9b9ada8f0c",
+      "manual": true
+    },
+    "data/proyectos/puerto-apiver.json#descripcion_2": {
+      "fuenteHash": "2992afe04534144833adde3073851c286e0f359f9b6c5c957af4f4badba28ce3",
+      "manual": true
+    },
+    "data/proyectos/restaurante-hotel-imperial.json#ubicacion": {
+      "fuenteHash": "9e78957f16d01a1e09fbad9db442c427d5718b31d75b9a6aa35b3fa0dccf3783",
+      "manual": true
+    },
+    "data/proyectos/restaurante-hotel-imperial.json#programa": {
+      "fuenteHash": "a09806a4769c54e3f5b51ca4558fdf486447493a2fcbbd7bfa83a0274449f0a9",
+      "manual": true
+    },
+    "data/proyectos/restaurante-hotel-imperial.json#descripcion_1": {
+      "fuenteHash": "6d2f5994c624bace0549bea3a3ac31d83b638b69e494752315086e3fe6b4fd3f",
+      "manual": true
+    },
+    "data/proyectos/restaurante-hotel-imperial.json#descripcion_2": {
+      "fuenteHash": "94af8dc528bf9f69cb99b78f71914dc4de920ba60f59ff97d1a8068e90aed11b",
+      "manual": true
+    },
+    "data/perfil.json#titulo": {
+      "fuenteHash": "c6d611090399e8e55196a2847c474ce950a060dad331df0d1f5b5ff96bd13649",
+      "manual": true
+    },
+    "data/perfil.json#sintesis": {
+      "fuenteHash": "6990cb45707a9db8be8d43d204377fb87304d2fd9a245721da0d03460d4b1bee",
+      "manual": true
+    },
+    "data/perfil.json#experiencia[0].rol": {
+      "fuenteHash": "730ee81a3376fcd9e045c3ddd2bcce96a13aa4808e93f35a9cefd84f72ac7a62",
+      "manual": true
+    },
+    "data/perfil.json#experiencia[1].rol": {
+      "fuenteHash": "50c12a2dd66da30ae794748f7f05fd1b3328427326ace8e6da5f835ae84d8059",
+      "manual": true
+    },
+    "data/perfil.json#experiencia[2].rol": {
+      "fuenteHash": "854092595f80acbd82b537f478b98749288722acf94ba1c6b0dd7ca1633fe06d",
+      "manual": true
+    },
+    "data/perfil.json#experiencia[3].rol": {
+      "fuenteHash": "730ee81a3376fcd9e045c3ddd2bcce96a13aa4808e93f35a9cefd84f72ac7a62",
+      "manual": true
+    },
+    "data/perfil.json#experiencia[4].rol": {
+      "fuenteHash": "3f2a9ed837f02375d285c5eab70cca337dfdd03f0886f10d1ed6f8d3b6736e75",
+      "manual": true
+    },
+    "data/perfil.json#experiencia[5].rol": {
+      "fuenteHash": "3f2a9ed837f02375d285c5eab70cca337dfdd03f0886f10d1ed6f8d3b6736e75",
+      "manual": true
+    },
+    "data/perfil.json#formacion[0].titulo": {
+      "fuenteHash": "7aa8dec1b0bd92a18d6085e8a84e0620f3ba2b5205836119e96738010703e95f",
+      "manual": true
+    },
+    "data/perfil.json#formacion[1].titulo": {
+      "fuenteHash": "fa7487bcfe117e023d14deaa51a90730de5cd7a5af68924d4d0966add6fe1e11",
+      "manual": true
+    },
+    "data/perfil.json#formacion[0].ubicacion": {
+      "fuenteHash": "1890709e643acd7b6826e53b3634909e0a90f3172178caa7156a99a9aad460bf",
+      "manual": true
+    },
+    "data/perfil.json#formacion[1].ubicacion": {
+      "fuenteHash": "1890709e643acd7b6826e53b3634909e0a90f3172178caa7156a99a9aad460bf",
+      "manual": true
+    },
+    "data/contacto.json#titulo": {
+      "fuenteHash": "c6d611090399e8e55196a2847c474ce950a060dad331df0d1f5b5ff96bd13649",
+      "manual": true
+    },
+    "data/contacto.json#ubicacion": {
+      "fuenteHash": "1890709e643acd7b6826e53b3634909e0a90f3172178caa7156a99a9aad460bf",
+      "manual": true
+    },
+    "data/contacto.json#descripcion": {
+      "fuenteHash": "d4671c60016beb06a64a9f617205131c030711aa8994692e91c0d1d2301dec86",
+      "manual": true
+    }
+  }
+}
