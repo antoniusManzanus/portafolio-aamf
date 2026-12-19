@@ -1002,8 +1002,13 @@ manuales.
   de contacto y el script generó inglés, actualizó solo los campos
   pendientes y dejó intactos los 46 EN existentes; una segunda pasada
   reportó “Sin campos EN pendientes”.
-- Pendiente tras el push: validar el workflow en GitHub Actions (instalación
-  de dependencias, caché y ejecución real en el runner).
+- Prueba real en GitHub Actions (run `workflow_dispatch` en una rama
+  temporal, con `simular=true` y un proyecto de prueba con 4 campos EN
+  vacíos): el workflow instaló dependencias, restauró/creó la caché del
+  modelo, tradujo los 4 campos con Argos en el runner y terminó en
+  `success` sin guardar cambios; el resumen listó los 4 campos y el
+  repositorio principal no se modificó. La rama de prueba se eliminó
+  después.
 
 ### Riesgos y mantenimiento
 
