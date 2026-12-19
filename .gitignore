@@ -15,7 +15,6 @@ Thumbs.db
 
 # Node.js (por si acaso)
 node_modules/
-package-lock.json
 
 # Entorno
 .env
