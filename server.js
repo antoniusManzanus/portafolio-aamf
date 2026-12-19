@@ -37,6 +37,72 @@ const INDEX_FILE     = path.join(PROYECTOS_DIR, 'index.json');
 
 const git = simpleGit(ROOT);
 
+// ─── Netlify (verificación del deploy tras publicar) ──────────
+// Site ID público del proyecto (no es un secreto). Se puede sobreescribir
+// con la variable de entorno NETLIFY_SITE_ID.
+const NETLIFY_SITE_ID       = process.env.NETLIFY_SITE_ID || 'cc1b3de5-5414-4b88-9f55-1dd94fec95f9';
+const NETLIFY_API           = 'https://api.netlify.com/api/v1';
+const DEPLOY_ESPERA_MAX_MS  = 75 * 1000;
+const DEPLOY_INTERVALO_MS   = 5000;
+
+function dormir(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/**
+ * Busca en Netlify el deploy asociado a un commit y espera hasta que
+ * termine (ready/error) o venza el tiempo máximo.
+ * Devuelve { estado, id, url } donde estado es 'ready', 'error',
+ * 'en_proceso' o 'desconocido' (cuando la API falla, tarda o no hay fetch).
+ * Nunca lanza: un push exitoso no debe reportarse como error por esto.
+ */
+async function esperarDeployNetlify(sha, opciones = {}) {
+  const maxMs       = opciones.maxMs       ?? DEPLOY_ESPERA_MAX_MS;
+  const intervaloMs = opciones.intervaloMs ?? DEPLOY_INTERVALO_MS;
+
+  if (typeof fetch !== 'function') {
+    return { estado: 'desconocido', error: 'fetch no disponible en esta versión de Node' };
+  }
+
+  const inicio = Date.now();
+  const cabeceras = { 'User-Agent': 'aamf-portfolio-local' };
+  let ultimo = null;
+
+  function datosDe(deploy) {
+    if (!deploy) return { id: null, url: null };
+    return {
+      id: deploy.id || null,
+      url: deploy.admin_url || deploy.deploy_url || deploy.ssl_url || deploy.url || null
+    };
+  }
+
+  try {
+    while (Date.now() - inicio < maxMs) {
+      const resp = await fetch(
+        `${NETLIFY_API}/sites/${NETLIFY_SITE_ID}/deploys?per_page=10`,
+        { headers: cabeceras, signal: AbortSignal.timeout(15000) }
+      );
+      if (!resp.ok) throw new Error(`Netlify API HTTP ${resp.status}`);
+
+      const deploys = await resp.json();
+      const deploy = Array.isArray(deploys)
+        ? deploys.find(d => typeof d.commit_ref === 'string' && d.commit_ref.startsWith(sha))
+        : null;
+
+      if (deploy) {
+        ultimo = deploy;
+        if (deploy.state === 'ready' || deploy.state === 'error') {
+          return { estado: deploy.state, ...datosDe(deploy) };
+        }
+      }
+      await dormir(intervaloMs);
+    }
+    return { estado: 'en_proceso', ...datosDe(ultimo) };
+  } catch (e) {
+    return { estado: 'desconocido', error: e.message, ...datosDe(ultimo) };
+  }
+}
+
 // ─── Middleware ───────────────────────────────────────────────
 app.use(express.json());
 app.use(express.static(ROOT));   // sirve index.html, perfil.html, data/, admin/, etc.
@@ -189,7 +255,16 @@ app.post('/api/push', async (req, res) => {
     await git.commit(mensaje);
     await git.push('origin', 'main');
 
-    res.json({ ok: true, archivosCommiteados: staged });
+    // 4. Confirmar el deploy de Netlify (informativo; nunca invalida el push)
+    let deploy = { estado: 'desconocido' };
+    try {
+      const sha = (await git.revparse(['HEAD'])).trim();
+      deploy = await esperarDeployNetlify(sha);
+    } catch (e) {
+      deploy = { estado: 'desconocido', error: e.message };
+    }
+
+    res.json({ ok: true, archivosCommiteados: staged, deploy });
   } catch (e) {
     console.error('[/api/push]', e.message);
 
@@ -199,7 +274,10 @@ app.post('/api/push', async (req, res) => {
 });
 
 // ─── Inicio ──────────────────────────────────────────────────
-app.listen(PORT, HOST, () => {
+// Se exporta el helper para poder probarlo sin levantar el servidor.
+module.exports = { app, esperarDeployNetlify };
+
+if (require.main === module) app.listen(PORT, HOST, () => {
   console.log('\n──────────────────────────────────────────────');
   console.log('  AAMF Portfolio — Servidor local activo');
   console.log('──────────────────────────────────────────────');

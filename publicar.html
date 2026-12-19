@@ -370,7 +370,7 @@
 
     btnP.disabled = true;
     btnV.disabled = true;
-    setEstado('<span class="spinner"></span>Publicando en GitHub...', 'loading');
+    setEstado('<span class="spinner"></span>Publicando en GitHub y esperando a Netlify...', 'loading');
 
     try {
       const r = await fetch('/api/push', {
@@ -382,9 +382,26 @@
       if (!r.ok) throw new Error(r.error);
 
       hayCambios = false;
-      setEstado('✅ Publicado correctamente. Netlify está desplegando los cambios.', 'ok');
       renderLista([]);
       renderDiff('');
+
+      const deploy = r.deploy || { estado: 'desconocido' };
+      const urlDeploy = (typeof deploy.url === 'string' && /^https:\/\//.test(deploy.url))
+        ? deploy.url.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+        : null;
+
+      if (deploy.estado === 'ready') {
+        setEstado('✅ Publicado y desplegado en Netlify.', 'ok');
+      } else if (deploy.estado === 'error') {
+        const link = urlDeploy
+          ? ` <a href="${urlDeploy}" target="_blank" rel="noopener">Ver deploy</a>`
+          : '';
+        setEstado('⚠️ Push realizado, pero el deploy de Netlify falló. Revisa el panel de Netlify.' + link, 'error');
+      } else if (deploy.estado === 'en_proceso') {
+        setEstado('✅ Push realizado. Netlify sigue desplegando; revisa el sitio en unos minutos.', 'ok');
+      } else {
+        setEstado('✅ Push realizado. No se pudo confirmar el estado en Netlify; verifica el sitio publicado.', 'info');
+      }
     } catch (e) {
       setEstado('❌ Error al publicar: ' + e.message, 'error');
       btnP.disabled = false;
