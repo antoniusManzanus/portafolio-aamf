@@ -18,6 +18,7 @@ un entorno real (repositorio Git, `npm install`, `decap-server` y
 | 5 | `decap-server` y `server.js` quedan expuestos a toda la red local | Media — riesgo de seguridad | ✅ Corregido |
 | 6 | Ruido "`\ No newline at end of file`" en cada diff | Baja — cosmético | ✅ Corregido |
 | 7 | `BIND_HOST` con espacio al final rompe `decap-server` | Alta — bloquea el uso local del CMS | ✅ Corregido |
+| 8 | Netlify falla el deploy por timeout en `npm install` | Alta — bloquea la publicación en línea | ✅ Corregido |
 
 ---
 
@@ -519,6 +520,97 @@ la sintaxis `set "VAR=valor"`.
 
 ---
 
+## Punto 8 — Netlify falla el deploy por timeout en `npm install`
+
+### Problema
+
+Netlify detecta el `package.json` de la raíz y ejecuta `npm install`
+automáticamente antes de publicar, aunque el sitio sea 100 % estático. Desde
+diciembre de 2026 ese paso dejó de terminar: se quedaba resolviendo el árbol
+de dependencias (Decap CMS incluido) hasta que la plataforma lo mataba a los
+18 minutos exactos y el deploy terminaba en `error` sin publicar. El sitio
+siguió sirviendo la versión del 18/08/2026 (7 proyectos) mientras los dos
+proyectos nuevos ya estaban en `main`.
+
+### Evidencia
+
+Log del deploy fallido en el dashboard de Netlify:
+
+```
+7:44:31 PM: npm warn ERESOLVE overriding peer dependency
+7:44:33 PM: Failed during stage 'Install dependencies': Command did not finish within the time limit
+7:44:33 PM: Execution timed out after 18m0.030643542s
+7:44:33 PM: Failing build: Failed to install dependencies
+```
+
+Datos que acotaron el diagnóstico:
+
+- Dos deploys consecutivos (commits `8aa72c8` y `f2f8ca7`) fallaron con el
+  mismo patrón: `building` durante 18 min 03-04 s y luego `error`, sin
+  `error_message`, con `published_at: null`.
+- El último deploy exitoso (18/08/2026) tardó 31 s porque reutilizó la caché
+  de `node_modules` que Netlify conserva por un tiempo. Tras ~4 meses sin
+  deploys esa caché ya no existía, así que cada build resolvía las
+  dependencias desde cero.
+- Entre el último deploy bueno y el actual solo cambiaron 3 JSON pequeños y
+  válidos; `index.html`, `package.json` y `server.js` no cambiaron.
+- El repo no tiene `package-lock.json` (está en `.gitignore`), por lo que
+  `npm install` no es reproducible y debe resolver todo el árbol cada vez.
+- GitHub Pages compiló y publicó los mismos commits en 10-20 s, lo que
+  confirmó que el problema era exclusivo del build de Netlify.
+
+### Corrección
+
+Se agregó `netlify.toml` en la raíz con una configuración explícita de build
+que evita la instalación de dependencias:
+
+```toml
+[build]
+  command = "echo 'Sitio estatico: no requiere build'"
+  publish = "."
+
+[build.environment]
+  NPM_FLAGS = "--version"
+```
+
+Con `NPM_FLAGS = "--version"` el auto-install de Netlify ejecuta
+`npm install --version`, imprime la versión y termina de inmediato, por lo
+que el stage "Install dependencies" pasa en segundos.
+
+Resultado: el deploy del commit `177c55a` pasó de `building` a `ready` en
+~15 segundos y publicó los 9 proyectos (verificado con
+`data/proyectos/index.json` y con los dos JSON nuevos respondiendo `200`).
+
+### Justificación
+
+- El sitio publicado es 100 % estático: el bundle de Decap CMS ya está
+  vendorizado y comiteado en `admin/vendor/decap-cms/`, y `express` /
+  `simple-git` solo los usa `server.js` en local.
+- `NPM_FLAGS` es la variable documentada por Netlify para modificar el
+  comando de instalación automática; `--version` es un no-op conocido para
+  sitios estáticos.
+- Se descartó `NODE_ENV=production` porque solo omite `devDependencies` y
+  seguiría instalando `express` y `simple-git`.
+- Se descartó comitear `package-lock.json` porque hace la instalación
+  reproducible pero no elimina el costo ni el riesgo de timeout.
+- No se tocó el flujo local: `iniciar.bat` sigue ejecutando `npm install`
+  solo si falta `node_modules`, y el CMS local sigue igual.
+
+### Archivos modificados / nuevos
+
+- `netlify.toml` (nuevo)
+
+### Fuentes
+
+- Netlify Docs — *Manage build dependencies* (`NPM_FLAGS` e instalación
+  automática cuando existe `package.json`):
+  <https://docs.netlify.com/build/configure-builds/manage-dependencies/>
+- Netlify Support Forums — *Failed during stage 'Install dependencies':
+  Command did not finish within the time limit*:
+  <https://answers.netlify.com/t/deploy-failed-during-stage-install-dependencies-command-did-not-finish-within-the-time-limit/148233>
+
+---
+
 ## Archivos entregados con las correcciones
 
 ```
@@ -531,6 +623,7 @@ scripts/
 server.js               ← modificado (Puntos 5 y 6)
 iniciar.bat             ← modificado (Puntos 4, 5 y 7)
 package.json            ← modificado (Punto 1)
+netlify.toml            ← nuevo (Punto 8)
 ```
 
 Los demás archivos (`index.html`, `perfil.html`, `contacto.html`,

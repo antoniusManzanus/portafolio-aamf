@@ -302,6 +302,16 @@ Es posible que ya tengas otra copia de `iniciar.bat` corriendo en
 segundo plano. Cierra todas las ventanas negras relacionadas con el
 proyecto y vuelve a abrir `iniciar.bat` una sola vez.
 
+**El sitio publicado no muestra los cambios nuevos (Netlify tarda o falla)**
+Primero recarga la página con `Ctrl + F5`. Si sigue igual, entra a
+`https://app.netlify.com/projects/iridescent-malasada-2c59e5` y mira el
+último deploy: debe decir **Published**. Si dice **Failed** y el log
+menciona `Install dependencies` o `Execution timed out after 18m`, Netlify
+intentó instalar dependencias de Node. El proyecto ya incluye un archivo
+`netlify.toml` que lo evita, así que basta con **Retry deploy → Clear cache
+and deploy site** (o volver a publicar desde `publicar.html`). No hay nada
+que corregir en tu computadora.
+
 ---
 
 <a id="parte-4"></a>
