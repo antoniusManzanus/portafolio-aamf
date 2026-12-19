@@ -1,0 +1,18 @@
+# Configuración de build para Netlify
+#
+# El sitio es 100% estático: no requiere compilación ni dependencias de Node.
+# El bundle del CMS ya está vendorizado y comiteado en admin/vendor/decap-cms/.
+#
+# Sin esta configuración, Netlify detecta package.json y ejecuta `npm install`,
+# que intenta resolver el árbol completo de dependencias (incluido Decap CMS)
+# y se cuelga hasta el timeout de 18 minutos ("Failed to install dependencies").
+#
+# `NPM_FLAGS = "--version"` hace que el auto-install de Netlify sea un no-op:
+# npm imprime su versión y termina de inmediato.
+
+[build]
+  command = "echo 'Sitio estatico: no requiere build'"
+  publish = "."
+
+[build.environment]
+  NPM_FLAGS = "--version"
