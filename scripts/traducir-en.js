@@ -425,6 +425,51 @@ function asignarEn(contenedor, campoEs, campoEn, valor) {
   Object.assign(contenedor, reconstruido);
 }
 
+/**
+ * Detecta, sin traducir ni escribir nada, los campos que el flujo automático
+ * considera pendientes: _en vacío o _en automático desactualizado.
+ * La usa scripts/ignorar-build-netlify.js para no desplegar el estado
+ * intermedio sin traducción.
+ */
+function analizarPendientes(opciones = {}) {
+  const root = opciones.root || ROOT;
+  const estadoRuta = opciones.estadoRuta || path.join(root, ESTADO_REL);
+  const estado = leerEstado(estadoRuta);
+  const { archivos, reglasPorArchivo } = listarArchivos(root);
+  const pendientes = [];
+
+  for (const rel of archivos) {
+    const regla = reglasPorArchivo.get(rel);
+    const documento = leerJsonConFormato(path.join(root, ...rel.split('/')));
+
+    for (const rutaCampo of regla.campos) {
+      for (const hoja of resolverRuta(documento.datos, rutaCampo)) {
+        const textoEs = hoja.valor;
+        if (!esTextoNoVacio(textoEs)) continue;
+
+        const clave = `${rel}#${hoja.ruta}`;
+        const campoEn = `${hoja.campo}_en`;
+        const textoEn = hoja.contenedor[campoEn];
+
+        if (!esTextoNoVacio(textoEn)) {
+          pendientes.push({ clave, motivo: 'vacio' });
+          continue;
+        }
+
+        const entrada = estado.campos[clave];
+        if (entrada && entrada.manual !== true
+            && typeof entrada.salidaHash === 'string'
+            && hashTexto(textoEn) === entrada.salidaHash
+            && entrada.fuenteHash !== hashTexto(textoEs)) {
+          pendientes.push({ clave, motivo: 'actualizar' });
+        }
+      }
+    }
+  }
+
+  return { pendientes };
+}
+
 // ── Motor por defecto (Argos Translate vía Python) ───────────────────────────
 
 function traductorArgos(textos) {
@@ -735,6 +780,7 @@ module.exports = {
   GLOSARIO_REL,
   REGLAS,
   ejecutar,
+  analizarPendientes,
   crearGlosario,
   construirSegmentos,
   recomponerSegmentos,

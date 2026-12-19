@@ -17,6 +17,12 @@
 [build]
   command = "echo 'Sitio estatico: no requiere build'"
   publish = "."
+  # Netlify ejecuta este comando antes de cada build:
+  #   exit 0 = omitir el build; exit 1 = continuar.
+  # Evita gastar builds con commits intermedios de traducción, commits que
+  # solo actualizan el estado interno o cambios en archivos internos.
+  # Ver scripts/ignorar-build-netlify.js.
+  ignore = "node ./scripts/ignorar-build-netlify.js"
 
 [build.environment]
   NPM_FLAGS = "--version"

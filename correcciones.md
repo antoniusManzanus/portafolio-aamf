@@ -903,9 +903,14 @@ estáticos, sin build ni llamadas a APIs desde el navegador.
    (Argos ES→EN); aplica glosario, mayúsculas y saltos de párrafo; y
    escribe los `_en` y el estado.
 5. Corre `node scripts/validar-datos.js`; si pasa, hace commit
-   `Actualiza traducciones EN [skip-traducir]` y push a `main`.
-6. Netlify y GitHub Pages publican el nuevo commit. Mientras el Action
-   termina, el sitio muestra el español como respaldo.
+   `Actualiza traducciones EN [skip-traducir]` y push a `main`. Si solo
+   cambió el estado interno (línea base/avisos, sin tocar `data/`), el
+   commit se marca `[skip netlify]` para no gastar un deploy.
+6. Netlify hace **un solo build** con el commit final traducido (omite el
+   commit intermedio con campos EN pendientes); GitHub Pages actualiza
+   ambas versiones. Mientras el Action termina, la vista previa local y
+   GitHub Pages muestran el español como respaldo, y Netlify conserva la
+   versión anterior desplegada.
 
 **Campos incluidos.** Proyectos: `ubicacion`, `programa`,
 `descripcion_1`, `descripcion_2`. Perfil: `titulo`, `sintesis`,
@@ -976,14 +981,53 @@ manuales.
   solo existen en el runner (o en un entorno local opcional para
   `npm run traducir-en`).
 
+### Ahorro de builds de Netlify
+
+El flujo offline de `iniciar.bat` + `publicar.html` ya agrupa todas las
+ediciones locales en un solo push. Para que la traducción posterior no
+multiplique los builds de Netlify, `netlify.toml` define:
+
+```toml
+[build]
+  ignore = "node ./scripts/ignorar-build-netlify.js"
+```
+
+Netlify ejecuta ese comando antes de cada build (exit `0` = omitir build,
+exit `1` = continuar). El script (`Node 18`, solo módulos nativos) aplica
+estas reglas en orden:
+
+1. Si el commit contiene `[skip netlify]` → omite el build. Se usa en los
+   commits del Action que solo actualizan `scripts/estado-traduccion.json`
+   (líneas base o avisos de EN curado).
+2. Si `analizarPendientes()` detecta campos `_en` vacíos o automáticos
+   desactualizados → omite el build intermedio. El push inicial del editor
+   no se despliega; solo se construye el commit final que hace el Action
+   con la traducción.
+3. Si el diff entre `CACHED_COMMIT_REF` y `COMMIT_REF` solo contiene
+   archivos internos (`scripts/`, `.github/`, documentación `.md`,
+   `.gitignore`, `package*.json`, `server.js`, `publicar.html`,
+   `iniciar.bat`) → omite el build. Cualquier archivo publicable (HTML, JS
+   del sitio, `data/`, `admin/`, `en/`, `netlify.toml`, imágenes, etc.)
+   obliga a construir.
+4. Cualquier otro cambio → continúa el build (exit `1`). Si el script no
+   puede leer los datos o comparar commits, permite el build por seguridad.
+
+Resultado: una publicación desde `iniciar.bat` con varios proyectos o
+ediciones consume como máximo **un deploy** en Netlify (el commit final con
+la traducción), en lugar de dos. Si no hay nada que traducir, se construye
+el push del editor y el commit posterior del Action (si existe) se omite.
+Los pushes de documentación/scripts ya no generan builds.
+
 ### Archivos nuevos / modificados (Fase 3)
 
 - `.github/workflows/traducir-en.yml` (nuevo)
 - `scripts/traducir-en.js` (nuevo)
+- `scripts/ignorar-build-netlify.js` (nuevo)
 - `scripts/motor-traduccion.py` (nuevo)
 - `scripts/glosario-en.json` (nuevo)
-- `scripts/estado-traduccion.json` (nuevo, estado inicial vacío)
+- `scripts/estado-traduccion.json` (nuevo, con líneas base de los EN curados)
 - `scripts/requirements-traduccion.txt` (nuevo)
+- `netlify.toml` (`ignore` de builds)
 - `package.json` (`traducir-en`)
 - `.gitignore` (`__pycache__/`, `*.pyc`)
 - `instructivo-de-uso.md`, `correcciones.md`
@@ -1009,14 +1053,23 @@ manuales.
   `success` sin guardar cambios; el resumen listó los 4 campos y el
   repositorio principal no se modificó. La rama de prueba se eliminó
   después.
+- Pruebas de `scripts/ignorar-build-netlify.js` y `analizarPendientes()`:
+  campos pendientes → omite build; `[skip netlify]` → omite; EN completos
+  con solo archivos internos → omite; cambios en HTML/data/admin/
+  `netlify.toml` → construye; sin diff → omite; datos ilegibles → permite
+  build por seguridad. También se probó con `git diff` real entre dos
+  commits de solo documentación/workflow (`exit 0`, build omitido).
 
 ### Riesgos y mantenimiento
 
 - **Calidad de traducción:** Argos es un borrador revisable, inferior a un
   traductor comercial; el glosario y la edición manual lo mejoran. Las
   traducciones curadas existentes nunca se sobrescriben.
-- **Doble despliegue:** cada publicación con textos nuevos puede generar
-  un deploy con respaldo en español y otro con la traducción; es esperado.
+- **Deploy intermedio omitido:** si el Action de traducción falla tras un
+  push con campos EN pendientes, Netlify conserva la versión anterior (no
+  publica el estado intermedio). Hay que corregir y volver a ejecutar el
+  Action (`Re-run jobs`); GitHub Pages sí publica el commit inicial con
+  respaldo en español. Esto es el intercambio para gastar un solo deploy.
 - **Carrera con otros pushes:** el Action usa `concurrency` y reintenta
   hasta 3 veces sobre `origin/main` si el push es rechazado.
 - **Permisos:** el workflow necesita `contents: write`. Si en el futuro se

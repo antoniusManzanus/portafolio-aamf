@@ -267,12 +267,23 @@ que instalar nada adicional.
 - No edites a mano `scripts/estado-traduccion.json`: lo usa el sistema para
   recordar qué campos fueron automáticos y cuáles corregiste tú.
 
+**Ahorro de deploys en Netlify.** Para no gastar créditos de Netlify con
+un despliegue intermedio, Netlify omite el build del commit que trae campos
+EN pendientes y solo construye el commit final que genera GitHub Actions
+con la traducción. Los commits que únicamente actualizan el estado interno
+llevan `[skip netlify]` y tampoco generan build; los cambios en archivos
+internos (scripts, documentación o herramientas locales) también se
+omiten. Así, una publicación hecha desde `iniciar.bat` consume como máximo
+**un deploy** en Netlify. Si el Action de traducción falla, Netlify no
+habrá publicado el estado intermedio: el sitio conserva la versión
+anterior hasta que vuelvas a ejecutar el Action.
+
 Reglas prácticas:
 
 - **Escribe primero el texto en español; el (EN) puede quedarse vacío.**
   Si falta un texto en inglés (por ejemplo porque el Action aún no
-  termina), el sitio muestra el español como respaldo para que nunca se
-  vea vacío.
+  termina), la vista previa local y el respaldo de GitHub Pages muestran
+  el español; Netlify espera al commit final para desplegar una sola vez.
 - **No hace falta crear campos nuevos para el tipo, el estado, los roles de
   colaboración ni las áreas de práctica**: se traducen automáticamente
   desde `i18n.js`. Lo mismo ocurre con la palabra "Actualidad" en los
@@ -331,9 +342,16 @@ envío.
 5. Si la publicación creó o cambió textos en español con campos **(EN)**
    vacíos o traducidos automáticamente, GitHub Actions ejecutará
    **Traducir contenido EN** y hará un segundo commit con el inglés.
-   Después Netlify y GitHub Pages vuelven a publicar. Durante esos minutos
-   el sitio puede mostrar el español como respaldo en esos textos; puedes
-   seguir el avance en la pestaña **Actions** de GitHub.
+   Netlify omite el build del commit intermedio (el que aún no tiene la
+   traducción) y hace **un solo deploy** con el commit final; GitHub Pages
+   actualiza ambas versiones. Mientras tanto, la vista previa local y el
+   respaldo de GitHub Pages muestran el español; puedes seguir el avance en
+   la pestaña **Actions** de GitHub.
+
+> 💡 **Para cuidar tus créditos de Netlify:** sigue usando `iniciar.bat`
+> para editar sin conexión y publica todos los cambios locales juntos en
+> una sola publicación. El flujo automático está diseñado para que esa
+> publicación genere como máximo un deploy en Netlify.
 
 ### 2.6 Terminar la sesión
 
@@ -408,19 +426,31 @@ segundo plano. Cierra todas las ventanas negras relacionadas con el
 proyecto y vuelve a abrir `iniciar.bat` una sola vez.
 
 **El sitio publicado no muestra los cambios nuevos (Netlify tarda o falla)**
-Primero recarga la página con `Ctrl + F5`. Si sigue igual, entra a
-`https://app.netlify.com/projects/iridescent-malasada-2c59e5` y mira el
-último deploy: debe decir **Published**. Si dice **Failed** y el log
-menciona `Install dependencies` o `Execution timed out after 18m`, Netlify
-intentó instalar dependencias de Node. El proyecto ya incluye un archivo
-`netlify.toml` que lo evita, así que basta con **Retry deploy → Clear cache
-and deploy site** (o volver a publicar desde `publicar.html`). No hay nada
-que corregir en tu computadora.
+Primero recarga la página con `Ctrl + F5`. Si acabas de publicar contenido
+con campos EN pendientes, espera a que termine el Action **Traducir
+contenido EN**; hasta entonces Netlify no habrá desplegado nada nuevo.
+Después entra a `https://app.netlify.com/projects/iridescent-malasada-2c59e5`
+y mira el último deploy: debe decir **Published**. Si dice **Failed** y el
+log menciona `Install dependencies` o `Execution timed out after 18m`,
+Netlify intentó instalar dependencias de Node. El proyecto ya incluye un
+archivo `netlify.toml` que lo evita, así que basta con **Retry deploy →
+Clear cache and deploy site** (o volver a publicar desde `publicar.html`).
+No hay nada que corregir en tu computadora.
+
+**¿Por qué Netlify no hizo build de un commit?**
+Es intencional para ahorrar créditos: `scripts/ignorar-build-netlify.js`
+omite builds de commits intermedios con traducciones pendientes, de
+commits que solo actualizan el estado interno (marcados con
+`[skip netlify]`) y de cambios que solo tocan scripts, documentación o
+herramientas locales. El build se hace cuando hay cambios publicables sin
+traducciones pendientes. Si alguna vez necesitas forzar un deploy, usa
+**Trigger deploy** en Netlify o ejecuta el Action de traducción.
 
 **Al cambiar a inglés alguna parte se queda en español**
 Si acabas de publicar, espera a que termine el Action **Traducir contenido
-EN** y recarga con `Ctrl + F5`. Mientras tanto el sitio usa el español
-como respaldo. Si sigue faltando, entra a GitHub → **Actions** →
+EN** y recarga con `Ctrl + F5`. En Netlify los cambios nuevos aparecen
+cuando termina ese Action; mientras tanto se sigue viendo la versión
+anterior del sitio. Si sigue faltando, entra a GitHub → **Actions** →
 **Traducir contenido EN**: ahí verás el resumen de campos procesados o, si
 algo falló, el error. También puedes ejecutar `npm run validar-datos` en
 la carpeta del proyecto para listar los campos pendientes.
@@ -432,12 +462,14 @@ mismo campo, el Action te avisará en el resumen para que revises el inglés.
 Si quieres que se traduzca de nuevo, borra el campo (EN), guarda y publica.
 
 **La traducción automática falló o no se ejecutó**
-El sitio sigue funcionando con el español como respaldo; no se pierde
-contenido. Revisa GitHub → **Actions** → **Traducir contenido EN** y abre
-el último run para ver el error. Puedes volver a ejecutarlo con **Re-run
-jobs**. Si el problema es de vocabulario o de un término concreto, revisa
-`scripts/glosario-en.json`. No necesitas instalar Python ni el modelo en tu
-computadora.
+El sitio sigue funcionando con la versión anterior; no se pierde contenido.
+Como Netlify omite el build intermedio cuando hay campos EN pendientes,
+los cambios nuevos no aparecerán en Netlify hasta que el Action termine
+correctamente. Revisa GitHub → **Actions** → **Traducir contenido EN** y
+abre el último run para ver el error. Puedes volver a ejecutarlo con
+**Re-run jobs**. Si el problema es de vocabulario o de un término
+concreto, revisa `scripts/glosario-en.json`. No necesitas instalar Python
+ni el modelo en tu computadora.
 
 **¿Cómo comparto el sitio en inglés?**
 Pulsa el botón **ES | EN** y copia la dirección: la versión en inglés vive

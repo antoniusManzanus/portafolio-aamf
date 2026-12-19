@@ -91,7 +91,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           for intento in 1 2 3; do
-            cambios="$(git status --porcelain -- data)"
+            datos_estado="$(git status --porcelain -- data)"
+            datos_cambiaron=0
+            if [ -n "$datos_estado" ]; then
+              datos_cambiaron=1
+            fi
+
+            cambios="$datos_estado"
             if [ -f scripts/estado-traduccion.json ]; then
               cambios="${cambios}$(git status --porcelain -- scripts/estado-traduccion.json)"
             fi
@@ -110,7 +116,14 @@ jobs:
               exit 0
             fi
 
-            git commit -m "Actualiza traducciones EN [skip-traducir]"
+            if [ "$datos_cambiaron" = "1" ]; then
+              # Cambió contenido publicable: este commit sí debe desplegarse en Netlify.
+              mensaje="Actualiza traducciones EN [skip-traducir]"
+            else
+              # Solo cambió el estado interno (línea base/avisos): no gasta deploy.
+              mensaje="Actualiza estado interno de traducción [skip-traducir] [skip netlify]"
+            fi
+            git commit -m "$mensaje"
 
             if git push origin HEAD:main; then
               echo "Traducciones publicadas."
