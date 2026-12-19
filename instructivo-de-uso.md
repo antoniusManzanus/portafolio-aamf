@@ -272,6 +272,19 @@ git config --global user.name "Tu nombre"
 git config --global user.email "tu-correo@ejemplo.com"
 ```
 
+**El botón "Publicar" falla con "Invalid username or token" o no pide iniciar sesión**
+Esto pasa cuando la dirección del repositorio (`origin`) tiene incrustado un
+token de GitHub vencido o revocado. La dirección correcta no lleva token:
+Git pide la sesión una sola vez y Windows la recuerda. Abre una terminal en
+la carpeta del proyecto y ejecuta:
+```
+git remote set-url origin https://github.com/antoniusManzanus/portafolio-aamf.git
+```
+Luego intenta publicar de nuevo: si aparece una ventana para iniciar sesión
+en GitHub, entra con tu cuenta y autoriza el acceso. Nunca escribas un token
+dentro de la dirección del repositorio; si usas un token personal, revísalo
+(y revoca los que ya no uses) en `https://github.com/settings/tokens`.
+
 **No tengo internet en este momento, ¿puedo seguir trabajando?**
 Sí. Puedes abrir `iniciar.bat`, editar en el panel, y revisar la vista
 previa sin conexión (salvo que las imágenes de los proyectos no se

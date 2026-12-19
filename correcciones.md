@@ -668,3 +668,34 @@ Los demás archivos (`index.html`, `perfil.html`, `contacto.html`,
 
 El instructivo de uso (`instructivo-de-uso.md`) cubre este mismo proceso
 paso a paso para un usuario sin experiencia técnica en Windows 11.
+
+---
+
+## Anexo — Endurecimiento posterior (riesgos residuales)
+
+Tras la corrección del Punto 8 se revisaron los riesgos que dejaba el nuevo
+esquema de publicación (`publish = "."` + `NPM_FLAGS = "--version"`) y se
+aplicaron estas medidas:
+
+| Riesgo | Medida | Mitigación / notas |
+|---|---|---|
+| Archivos internos (`server.js`, `publicar.html`, `iniciar.bat`, `package.json`, `netlify.toml`, docs y `scripts/`) accesibles por URL en el sitio publicado | `404.html` + reglas `[[redirects]]` con `status = 404` y `force = true` en `netlify.toml` | Solo cubre Netlify (GitHub Pages se mantiene como respaldo y sirve esos archivos; aceptado). No se bloquean `/admin/*`, `/data/*` ni las páginas. Rutas exactas para no tumbar activos reales. |
+| `package-lock.json` ignorado por Git: instalaciones locales no reproducibles | Se quitó de `.gitignore` y se comiteó el lockfile (validado con `npm ci --dry-run`) | Netlify no cambia porque `NPM_FLAGS = "--version"` omite la instalación. |
+| Sin validación de contenido (el `echo` de Netlify siempre pasa) | `scripts/validar-datos.js` + workflow `.github/workflows/validar-datos.yml` (push a `main`, PR y manual) | No bloquea el `git push` directo de `server.js` (no es check obligatorio); valida JSON, correspondencia `index.json` ↔ archivos y campos obligatorios. |
+| `publicar.html` anunciaba éxito sin comprobar el deploy | `server.js` consulta la API pública de Netlify tras el push (`esperarDeployNetlify`, máx. ~75 s) y `publicar.html` muestra el estado real (`ready`, en curso, `error` o desconocido) | Si la API falla, tarda o no hay `fetch`, el estado es `desconocido`: un push exitoso nunca se reporta como error. |
+| Actualizar Decap CMS depende de vendorizar y comitear a mano | `scripts/vendorizar-cms.js` escribe `admin/vendor/decap-cms/VERSION`; `scripts/verificar-vendor.js` (y el CI) comparan con `package.json` y verifican los bundles | Runbook: cambiar versión en `package.json` → `npm install` → `npm run verificar-vendor` → comitear `admin/vendor/decap-cms/`. |
+| URL de `origin` con token vencido incrustado en una PC | Entrada de solución de problemas en `instructivo-de-uso.md` | La URL correcta no lleva token; se usa Git Credential Manager y se recomienda revocar tokens viejos en GitHub. |
+
+Riesgos que se aceptan deliberadamente:
+
+- **GitHub Pages** sigue sirviendo los archivos internos (se mantiene como
+  respaldo de Netlify). No hay secretos en el repositorio ni en su historia.
+- **`/admin/config.yml`** sigue siendo público porque Decap CMS lo carga en
+  tiempo de ejecución; solo contiene la configuración de colecciones.
+- **`NPM_FLAGS = "--version"`** es un workaround: si Netlify cambia su
+  instalación automática o se agrega un build real, revisar `netlify.toml`
+  (ver Punto 8).
+- Cada actualización del CMS agrega ~10 MB al historial de Git; conviene
+  actualizar solo cuando haga falta.
+- GitHub Pages y Netlify publican el mismo `main`; `og:url` apunta a Netlify
+  como URL oficial.

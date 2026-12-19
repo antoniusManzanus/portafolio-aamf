@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "vendorizar-cms": "node scripts/vendorizar-cms.js",
+    "verificar-vendor": "node scripts/verificar-vendor.js",
     "postinstall": "node scripts/vendorizar-cms.js"
   },
   "dependencies": {

@@ -55,7 +55,13 @@ function copiarDist() {
     fs.copyFileSync(path.join(ORIGEN, archivo), path.join(DESTINO, archivo));
   }
 
-  console.log(`[vendorizar-cms] Copiados ${archivos.length} archivos a admin/vendor/decap-cms/`);
+  // Guarda la versión copiada para que scripts/verificar-vendor.js pueda
+  // comprobar que el vendor está sincronizado con package.json.
+  // (Netlify no ejecuta npm install, así que este archivo debe comitearse.)
+  const version = require(path.join(ORIGEN, '..', 'package.json')).version;
+  fs.writeFileSync(path.join(DESTINO, 'VERSION'), version + '\n', 'utf8');
+
+  console.log(`[vendorizar-cms] Copiados ${archivos.length} archivos a admin/vendor/decap-cms/ (v${version})`);
 }
 
 copiarDist();
