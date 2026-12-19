@@ -85,13 +85,20 @@ a.volver:hover { opacity: 0.85; }
 <script>
 // 404 bilingüe mínimo (sin i18n.js: el 404 puede servirse desde rutas arbitrarias).
 (function() {
+  var path = '';
+  try { path = window.location.pathname || ''; } catch (e) {}
+  var esEn = /\/en(?:\/|$)/.test(path);
   var lang = null;
-  try { lang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
-  if (lang !== 'en' && lang !== 'es') {
-    try { lang = localStorage.getItem('aamf-lang'); } catch (e) {}
-  }
-  if (lang !== 'en' && lang !== 'es') {
-    lang = (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'es';
+  if (esEn) {
+    lang = 'en';
+  } else {
+    try { lang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    if (lang !== 'en' && lang !== 'es') {
+      try { lang = localStorage.getItem('aamf-lang'); } catch (e) {}
+    }
+    if (lang !== 'en' && lang !== 'es') {
+      lang = (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'es';
+    }
   }
   if (lang !== 'en') return;
   document.documentElement.lang = 'en';
@@ -100,7 +107,7 @@ a.volver:hover { opacity: 0.85; }
     el.textContent = el.getAttribute('data-en');
   });
   var cta = document.querySelector('a.volver');
-  if (cta) cta.href = '/?lang=en';
+  if (cta) cta.href = '/en/';
 })();
 </script>
 </body>

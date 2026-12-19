@@ -21,12 +21,14 @@
  *   5. Los catálogos fijos (estado, tipo, roles, áreas) usados en los
  *      datos tienen traducción en i18n.js, y los diccionarios es/en
  *      tienen las mismas claves.
- *   6. El vendor de Decap CMS está completo y coincide con package.json.
+ *   6. Las páginas /en/ generadas por scripts/generar-en.js están al día.
+ *   7. El vendor de Decap CMS está completo y coincide con package.json.
  */
 
 const fs   = require('fs');
 const path = require('path');
 const { verificarVendor } = require('./verificar-vendor');
+const { construirPaginasEn } = require('./generar-en');
 const i18n = require('../i18n.js');
 
 const ROOT          = path.join(__dirname, '..');
@@ -363,7 +365,30 @@ if (!jsons['data/contacto.json']) {
   validarContacto(jsons['data/contacto.json']);
 }
 
-// ── 6. Vendor del CMS ─────────────────────────────────────────────────
+// ── 6. Páginas /en/ generadas ─────────────────────────────────────────
+function validarPaginasEn() {
+  let paginas;
+  try {
+    paginas = construirPaginasEn();
+  } catch (e) {
+    errores.push(`en/: no se pudieron generar las páginas (${e.message})`);
+    return;
+  }
+  for (const [rel, esperado] of Object.entries(paginas)) {
+    const ruta = path.join(ROOT, rel);
+    if (!fs.existsSync(ruta)) {
+      errores.push(`${rel}: no existe; ejecuta "npm run generar-en"`);
+      continue;
+    }
+    const actual = fs.readFileSync(ruta, 'utf8').replace(/\r\n/g, '\n');
+    if (actual !== esperado.replace(/\r\n/g, '\n')) {
+      errores.push(`${rel}: está desactualizado; ejecuta "npm run generar-en"`);
+    }
+  }
+}
+validarPaginasEn();
+
+// ── 7. Vendor del CMS ─────────────────────────────────────────────────
 const vendor = verificarVendor();
 if (!vendor.ok) {
   for (const e of vendor.errores) errores.push(`vendor CMS: ${e}`);
@@ -379,5 +404,5 @@ if (errores.length) {
 console.log(
   `[validar-datos] OK - ${archivosProyectos.length} proyectos bilingües válidos, ` +
   `perfil y contacto bilingües válidos, index.json sincronizado, ` +
-  `diccionario i18n coherente y decap-cms ${vendor.versionVendor}`
+  `diccionario i18n coherente, páginas /en/ actualizadas y decap-cms ${vendor.versionVendor}`
 );

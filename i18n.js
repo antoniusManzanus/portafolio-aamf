@@ -6,13 +6,15 @@
  * para que scripts/validar-datos.js pueda validarlos).
  *
  * Responsabilidades:
- *   - Idioma inicial: ?lang=es|en → localStorage → <html lang> → es.
+ *   - Idioma de la página según la URL: raíz = español, /en/ = inglés
+ *     (<html lang> coincide con la carpeta). Los enlaces antiguos
+ *     ?lang=es|en redirigen a la URL equivalente.
  *   - Traducir el DOM estático con data-i18n / data-i18n-html /
  *     data-i18n-placeholder / data-i18n-aria-label / data-i18n-content /
  *     data-i18n-title.
  *   - Traducir datos con pick() y catálogos fijos con catalogo().
- *   - Mantener ?lang=en en la URL (Fase 1) y emitir "aamf:langchange"
- *     para que cada página vuelva a renderizar su contenido dinámico.
+ *   - Navegar entre la URL española y su pareja inglesa /en/ al pulsar
+ *     ES/EN, conservando query y hash.
  * ─────────────────────────────────────────────────────────────────────
  */
 (function(root, factory) {
@@ -326,10 +328,49 @@
     return String(texto == null ? '' : texto).replace(/\bActualidad\b/g, 'Present');
   }
 
-  /** Prefijo de rutas para Fase 2 (/en/ usará data-base="../"). */
+  /** Prefijo de rutas para recursos compartidos (las páginas /en/ usan data-base="../"). */
   function url(ruta) {
     const base = (typeof document !== 'undefined' && document.documentElement.dataset.base) || '';
     return base + ruta;
+  }
+
+  // ── URLs por idioma (Fase 2) ───────────────────────────────────────
+  // Las páginas en español viven en la raíz y su pareja en inglés en /en/.
+  // Se conserva la ruta base de GitHub Pages (/portafolio-aamf/...).
+  function esRutaEn(pathname) {
+    return /\/en(?=\/|$)/.test(String(pathname || ''));
+  }
+
+  function quitarPrefijoEn(pathname) {
+    let ruta = String(pathname || '/').replace(/\/en(?=\/|$)/, '');
+    if (!ruta) ruta = '/';
+    if (ruta === '/index.html') return '/';
+    return ruta;
+  }
+
+  function ponerPrefijoEn(pathname) {
+    const ruta = String(pathname || '/');
+    if (esRutaEn(ruta)) return ruta;
+    if (ruta.endsWith('/')) return ruta + 'en/';
+    const i = ruta.lastIndexOf('/');
+    const dir = i >= 0 ? ruta.slice(0, i) : '';
+    const archivo = i >= 0 ? ruta.slice(i + 1) : ruta;
+    if (archivo === 'index.html') return (dir || '') + '/en/';
+    return dir + '/en/' + archivo;
+  }
+
+  /** Ruta relativa (con query y hash) de la misma página en otro idioma. */
+  function urlIdioma(destino) {
+    const lang = normalizarIdioma(destino) || IDIOMA_DEFECTO;
+    if (typeof window === 'undefined') return '/';
+    try {
+      const u = new URL(window.location.href);
+      const ruta = lang === 'en' ? ponerPrefijoEn(u.pathname) : quitarPrefijoEn(u.pathname);
+      u.searchParams.delete('lang');
+      return ruta + (u.search ? u.search : '') + u.hash;
+    } catch (e) {
+      return lang === 'en' ? '/en/' : '/';
+    }
   }
 
   function urlWhatsApp(telefono) {
@@ -365,18 +406,13 @@
     btn.setAttribute('title', t('idioma.cambiar'));
   }
 
-  function sincronizarUrl() {
+  function quitarQueryIdioma() {
     if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
-    // En Fase 1 las páginas base son lang="es": se conserva ?lang=en en la URL
-    // para que copiar el enlace mantenga el idioma. En Fase 2 (/en/) no se toca.
-    if (langPagina !== 'es') return;
     try {
       const u = new URL(window.location.href);
-      if (idiomaActual === 'en') u.searchParams.set('lang', 'en');
-      else u.searchParams.delete('lang');
-      const destino = u.pathname + (u.search ? u.search : '') + u.hash;
-      const actual = window.location.pathname + window.location.search + window.location.hash;
-      if (destino !== actual) window.history.replaceState(null, '', destino);
+      if (!u.searchParams.has('lang')) return;
+      u.searchParams.delete('lang');
+      window.history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
     } catch (e) { /* file:// u otro entorno sin history */ }
   }
 
@@ -390,11 +426,19 @@
 
   function setIdioma(lang, opciones) {
     const nuevo = normalizarIdioma(lang) || IDIOMA_DEFECTO;
+    guardarStorage(nuevo);
+
+    // Fase 2: cada idioma tiene su URL. Si se pide el otro idioma, se
+    // navega a la página equivalente en lugar de traducir en el mismo sitio.
+    if (typeof window !== 'undefined' && window.location && !(opciones && opciones.sinNavegar)) {
+      if (nuevo !== langPagina) window.location.href = urlIdioma(nuevo);
+      return;
+    }
+
+    // Modo sin navegación (pruebas o vistas previas).
     const anterior = idiomaActual;
     idiomaActual = nuevo;
-    guardarStorage(nuevo);
     mostrarIdioma();
-    sincronizarUrl();
     if (opciones && opciones.silencioso) return;
     if (typeof document !== 'undefined' && anterior !== nuevo) {
       document.dispatchEvent(new CustomEvent('aamf:langchange', {
@@ -404,25 +448,31 @@
   }
 
   function alternarIdioma() {
-    setIdioma(idiomaActual === 'es' ? 'en' : 'es');
+    setIdioma(langPagina === 'es' ? 'en' : 'es');
   }
 
   function iniciarNavegador() {
     if (inicializado || typeof document === 'undefined') return;
     inicializado = true;
 
-    // Idioma por defecto de la página ANTES de aplicar la preferencia.
+    // Idioma de la página según <html lang> (en /en/ es "en").
     langPagina = normalizarIdioma(document.documentElement.getAttribute('lang')) || IDIOMA_DEFECTO;
 
-    // Prioridad: ?lang= → localStorage → <html lang> → es.
+    // Compatibilidad con enlaces de Fase 1: ?lang=en|es redirige a la URL
+    // equivalente (/en/... o raíz) conservando query y hash.
     const porQuery = leerQuery();
-    const porStorage = leerStorage();
-    const porHtml = normalizarIdioma(document.documentElement.getAttribute('lang'));
-    idiomaActual = porQuery || porStorage || porHtml || IDIOMA_DEFECTO;
+    if (porQuery && porQuery !== langPagina) {
+      guardarStorage(porQuery);
+      const destino = urlIdioma(porQuery);
+      try { window.location.replace(destino); } catch (e) { window.location.href = destino; }
+      return;
+    }
 
+    // En Fase 2 la URL manda: /en/ siempre es inglés y la raíz español.
+    idiomaActual = langPagina;
     guardarStorage(idiomaActual);
     mostrarIdioma();
-    if (langPagina === 'es') sincronizarUrl();
+    if (porQuery === langPagina) quitarQueryIdioma();
 
     const alListo = () => {
       // El DOM completo ya existe: traduce textos estáticos del body.
@@ -447,6 +497,7 @@
     catalogo,
     periodo,
     url,
+    urlIdioma,
     urlWhatsApp,
     setIdioma,
     alternarIdioma,

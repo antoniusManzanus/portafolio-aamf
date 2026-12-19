@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://iridescent-malasada-2c59e5.netlify.app/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://iridescent-malasada-2c59e5.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iridescent-malasada-2c59e5.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iridescent-malasada-2c59e5.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://iridescent-malasada-2c59e5.netlify.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://iridescent-malasada-2c59e5.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iridescent-malasada-2c59e5.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iridescent-malasada-2c59e5.netlify.app/"/>
+  </url>
+  <url>
+    <loc>https://iridescent-malasada-2c59e5.netlify.app/perfil.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://iridescent-malasada-2c59e5.netlify.app/perfil.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iridescent-malasada-2c59e5.netlify.app/en/perfil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iridescent-malasada-2c59e5.netlify.app/perfil.html"/>
+  </url>
+  <url>
+    <loc>https://iridescent-malasada-2c59e5.netlify.app/en/perfil.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://iridescent-malasada-2c59e5.netlify.app/perfil.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iridescent-malasada-2c59e5.netlify.app/en/perfil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iridescent-malasada-2c59e5.netlify.app/perfil.html"/>
+  </url>
+  <url>
+    <loc>https://iridescent-malasada-2c59e5.netlify.app/contacto.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://iridescent-malasada-2c59e5.netlify.app/contacto.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iridescent-malasada-2c59e5.netlify.app/en/contacto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iridescent-malasada-2c59e5.netlify.app/contacto.html"/>
+  </url>
+  <url>
+    <loc>https://iridescent-malasada-2c59e5.netlify.app/en/contacto.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://iridescent-malasada-2c59e5.netlify.app/contacto.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iridescent-malasada-2c59e5.netlify.app/en/contacto.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iridescent-malasada-2c59e5.netlify.app/contacto.html"/>
+  </url>
+</urlset>
