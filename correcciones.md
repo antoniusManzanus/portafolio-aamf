@@ -790,3 +790,89 @@ idiomas, 404 bilingüe y enlaces de WhatsApp por idioma.
   catálogos. Las reglas 404 de `netlify.toml` no lo bloquean.
 - Sin costo recurrente, sin dependencias npm nuevas y sin cambios en
   `netlify.toml` ni en el flujo de publicación.
+
+---
+
+## Anexo — URLs en inglés y SEO (Fase 2)
+
+**Objetivo.** Dar a la versión en inglés direcciones propias bajo `/en/`
+(`/en/`, `/en/perfil.html`, `/en/contacto.html`), con `canonical`,
+`hreflang` y metadatos en inglés, manteniendo el sitio 100 % estático y
+sin añadir un paso de build en Netlify ni dependencias nuevas.
+
+**Arquitectura.**
+
+- **Plantillas españolas como fuente única:** `index.html`, `perfil.html`
+  y `contacto.html` siguen siendo las plantillas de la raíz. El script
+  `scripts/generar-en.js` (`npm run generar-en`) crea
+  `en/index.html`, `en/perfil.html` y `en/contacto.html` combinando esas
+  plantillas con `DICCIONARIO.en` de `i18n.js`.
+- **Qué transforma el generador:** cambia `<html lang="es">` a
+  `lang="en"` con `data-base="../"`, apunta a `../i18n.js`, traduce los
+  textos estáticos (`data-i18n`, `data-i18n-html`), atributos
+  (`placeholder`, `aria-label`, `title`) y metadatos (`data-i18n-content`),
+  y reescribe `canonical`, `hreflang`, `og:url`, `og:locale` y
+  `og:locale:alternate` para la página inglesa.
+- **Datos dinámicos:** el generador NO copia los JSON. Los proyectos,
+  perfil y contacto siguen cargándose en el navegador desde
+  `data/*.json` con `I18N.url()` y `pick()`, usando los campos `_en` de
+  la Fase 1. Por eso editar contenido en el CMS no obliga a regenerar
+  `en/`; solo cambian las plantillas o el diccionario de interfaz.
+- **Idioma por URL:** en Fase 2 la ruta manda. `lang="es"` en la raíz y
+  `lang="en"` en `/en/`; `localStorage['aamf-lang']` ya no pisa la URL
+  (se conserva como preferencia para el 404). El botón `ES | EN` navega
+  a la URL equivalente calculada con `urlIdioma()` en `i18n.js`,
+  conservando query y hash y soportando la base de GitHub Pages
+  (`/portafolio-aamf/...`).
+- **Compatibilidad con Fase 1:** los enlaces `?lang=en` o `?lang=es`
+  redirigen con `location.replace()` a la URL equivalente y eliminan el
+  parámetro; los enlaces de la Fase 1 no quedan rotos ni compiten como
+  contenido duplicado.
+- **SEO:** cada página tiene `canonical` a su URL de Netlify,
+  `hreflang="es"`, `hreflang="en"`, `hreflang="x-default"` (español) y
+  Open Graph con `og:url`, `og:locale` y `og:locale:alternate`. Se
+  añadieron `sitemap.xml` con las tres parejas y sus alternativas, y
+  `robots.txt` con la referencia al sitemap.
+- **404:** `404.html` detecta primero si la ruta contiene `/en/` para
+  mostrarse en inglés y dirigir el CTA a `/en/`; si no, mantiene la
+  detección por `?lang`, `localStorage` y `navigator.language`, con CTA a
+  `/`.
+- **Validación:** `scripts/validar-datos.js` ejecuta
+  `construirPaginasEn()` y compara el resultado con los archivos
+  comiteados en `en/`; si una plantilla o `i18n.js` cambió sin regenerar,
+  falla con el aviso `está desactualizado; ejecuta "npm run generar-en"`.
+  La comparación normaliza CRLF/LF para funcionar en Windows y Linux.
+
+**Archivos nuevos / modificados (Fase 2):**
+
+- `i18n.js` (navegación por URL, redirección de `?lang`, `urlIdioma`)
+- `scripts/generar-en.js` (nuevo)
+- `en/index.html`, `en/perfil.html`, `en/contacto.html` (nuevos, generados)
+- `index.html`, `perfil.html`, `contacto.html` (canonical, hreflang y OG)
+- `404.html` (detección de `/en/` y CTA `/en/`)
+- `scripts/validar-datos.js`, `package.json` (`generar-en` y validación)
+- `sitemap.xml`, `robots.txt` (nuevos)
+- `instructivo-de-uso.md`, `correcciones.md`
+
+**Pruebas realizadas.** `npm run validar-datos`, `node --check` de
+`i18n.js` y de los scripts, compilación de los scripts inline de las seis
+páginas y QA con Chrome headless sobre servidor local: carga ES en `/`,
+click EN → `/en/`, click ES → `/`, filtros y modal EN, redirección de
+`/index.html?lang=en` a `/en/`, `/en/perfil.html?lang=es` a
+`/perfil.html`, `/en/?lang=en` limpia la query, `localStorage=es` no pisa
+`/en/perfil.html`, perfil y contacto en ambos idiomas, 404 en ruta `/en/`
+y con `?lang=`, y móvil a 390 px sin desbordes en las páginas `/en/`.
+
+**Riesgos y mantenimiento.**
+
+- **Desincronización de `en/`:** si se edita una plantilla o `i18n.js` y
+  no se ejecuta `npm run generar-en`, la validación y GitHub Actions lo
+  detectan, pero hay que recordar regenerar y comitear antes de publicar.
+- **Dominio:** el dominio oficial está repetido en las etiquetas de las
+  plantillas, en `scripts/generar-en.js`, `sitemap.xml` y `robots.txt`;
+  si cambia, hay que actualizarlo en todos esos lugares y regenerar.
+- **Contenido dinámico:** los JSON siguen renderizándose en el cliente
+  (igual que en español). El HTML estático de `/en/` ya está en inglés
+  para título, descripción, interfaz y metadatos, pero el listado de
+  proyectos/perfil/contacto depende de JavaScript; una pre-generación
+  completa requeriría un build real.

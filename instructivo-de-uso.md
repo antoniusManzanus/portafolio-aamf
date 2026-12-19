@@ -209,11 +209,24 @@ antes de publicar nada.
 ### 2.2.1 Editar la versión en inglés (campos EN)
 
 El sitio tiene un botón **ES | EN** en la esquina superior derecha (junto
-al botón de modo claro/oscuro). Al pulsarlo cambia todo el sitio —textos
-de interfaz, proyectos, perfil y contacto— y recuerda tu preferencia en
-ese navegador. Para compartir un enlace que abra directamente en inglés,
-agrega `?lang=en` al final de la dirección (por ejemplo
-`https://iridescent-malasada-2c59e5.netlify.app/?lang=en`).
+al botón de modo claro/oscuro). Cada idioma tiene su propia dirección:
+
+- **Español:** `/`, `/perfil.html`, `/contacto.html`
+- **Inglés:** `/en/`, `/en/perfil.html`, `/en/contacto.html`
+
+Al pulsar **ES | EN** el sitio navega a la misma página en el otro idioma
+—proyectos, perfil y contacto incluidos— y la barra de direcciones cambia
+a la URL correspondiente. Para compartir un enlace en inglés usa la
+dirección que empieza por `/en/`, por ejemplo
+`https://iridescent-malasada-2c59e5.netlify.app/en/`. Los enlaces antiguos
+con `?lang=en` o `?lang=es` redirigen automáticamente a la URL equivalente.
+
+Las páginas inglesas de `/en/` se generan solas a partir de las plantillas
+españolas con `npm run generar-en` y están comiteadas en el repositorio:
+no las edites a mano. La validación (`npm run validar-datos`) avisa si
+quedaron desactualizadas después de cambiar una plantilla o `i18n.js`. Si
+solo editas contenido en el CMS (los JSON de `data/`), no hace falta
+regenerarlas.
 
 En el panel del CMS, cada texto que se muestra al visitante tiene su
 pareja en inglés etiquetada como **(EN)**:
@@ -241,9 +254,10 @@ Reglas prácticas:
   de colaboración o **Áreas de práctica**, hay que añadir su traducción en
   `i18n.js`; la validación (`npm run validar-datos` y GitHub Actions)
   avisa si falta.
-- Por ahora la versión en inglés vive en la misma dirección que la
-  española (el botón cambia el idioma en el sitio). Las direcciones
-  propias `/en/` con `hreflang` quedan para una Fase 2.
+- Cada página declara su `canonical`, sus alternativas `hreflang` (`es`,
+  `en` y `x-default`) y sus datos Open Graph; el `sitemap.xml` incluye
+  ambas versiones. En GitHub Pages las direcciones `/en/` también
+  funcionan bajo `/portafolio-aamf/en/`.
 
 ### 2.3 Ver la vista previa (sin publicar)
 
@@ -255,6 +269,9 @@ recargar la página (F5) después de cada edición para ver el resultado.
 También puedes revisar las páginas de perfil y contacto:
 - `http://localhost:3000/perfil.html`
 - `http://localhost:3000/contacto.html`
+- `http://localhost:3000/en/` (versión en inglés)
+- `http://localhost:3000/en/perfil.html`
+- `http://localhost:3000/en/contacto.html`
 
 ### 2.4 Revisar los cambios pendientes
 
@@ -372,11 +389,23 @@ abre una terminal en la carpeta del proyecto y ejecuta
 GitHub después de publicar, donde se listan los campos pendientes.
 
 **¿Cómo comparto el sitio en inglés?**
-Pulsa el botón **ES | EN** y copia la dirección: al estar en inglés la URL
-incluye `?lang=en`. También puedes agregar `?lang=en` manualmente al final
-de cualquier página (`index.html?lang=en`, `perfil.html?lang=en`,
-`contacto.html?lang=en`). Para regresar a español, pulsa de nuevo el botón
-o usa `?lang=es`.
+Pulsa el botón **ES | EN** y copia la dirección: la versión en inglés vive
+en `https://iridescent-malasada-2c59e5.netlify.app/en/` (y sus páginas
+`/en/perfil.html` y `/en/contacto.html`). Los enlaces antiguos con
+`?lang=en` o `?lang=es` siguen funcionando porque redirigen a la URL
+equivalente. Para regresar a español pulsa de nuevo el botón o usa la
+dirección sin `/en/`.
+
+**La validación dice que `en/...` está desactualizado**
+Si cambiaste textos de interfaz en `i18n.js` o una plantilla española
+(`index.html`, `perfil.html` o `contacto.html`), ejecuta en la carpeta del
+proyecto:
+```
+npm run generar-en
+```
+Eso vuelve a crear las tres páginas de `en/` y luego puedes publicar con
+el flujo normal. Si solo editaste proyectos, perfil o contacto desde el
+CMS, no debería aparecer este aviso.
 
 ---
 
