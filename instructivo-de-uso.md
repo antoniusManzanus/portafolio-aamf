@@ -444,7 +444,9 @@ commits que solo actualizan el estado interno (marcados con
 `[skip netlify]`) y de cambios que solo tocan scripts, documentación o
 herramientas locales. El build se hace cuando hay cambios publicables sin
 traducciones pendientes. Si alguna vez necesitas forzar un deploy, usa
-**Trigger deploy** en Netlify o ejecuta el Action de traducción.
+**Trigger deploy** en Netlify o ejecuta el Action de traducción. Que un
+commit interno aparezca como omitido o que no genere un deploy nuevo es
+normal y no es un error.
 
 **Al cambiar a inglés alguna parte se queda en español**
 Si acabas de publicar, espera a que termine el Action **Traducir contenido
