@@ -596,6 +596,27 @@ Resultado: el deploy del commit `177c55a` pasó de `building` a `ready` en
 - No se tocó el flujo local: `iniciar.bat` sigue ejecutando `npm install`
   solo si falta `node_modules`, y el CMS local sigue igual.
 
+### Implicaciones y notas para el futuro
+
+- **Si algún día se agrega un build real en Netlify** (por ejemplo, un
+  generador de sitio), habrá que quitar o ajustar `command` y `NPM_FLAGS`
+  en `netlify.toml`; tal como está, Netlify no instalará dependencias ni
+  ejecutará ningún build.
+- **Actualizar Decap CMS ahora es 100 % local**: hay que ejecutar
+  `npm install` en la PC (lo que dispara `scripts/vendorizar-cms.js`) y
+  comitear manualmente los archivos nuevos de `admin/vendor/decap-cms/`;
+  Netlify ya no los regenera.
+- **`publish = "."` publica toda la raíz del repositorio** en el sitio de
+  Netlify: `server.js`, `publicar.html`, `iniciar.bat`, `package.json` y la
+  documentación quedan accesibles por URL. No hay secretos ahí y ya era el
+  comportamiento anterior, pero conviene saberlo. `server.js` y `/api/push`
+  no se ejecutan en Netlify, solo en local.
+- **Netlify ya no valida nada en el build**: el `echo` siempre termina bien.
+  La validación real del contenido la siguen haciendo GitHub Pages y GitHub
+  Actions, que publican el mismo `main`.
+- **`package-lock.json` sigue ignorado por Git**: solo afecta instalaciones
+  locales nuevas (no son deterministas), no a Netlify.
+
 ### Archivos modificados / nuevos
 
 - `netlify.toml` (nuevo)
