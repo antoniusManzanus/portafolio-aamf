@@ -204,6 +204,70 @@
     "data/contacto.json#descripcion": {
       "fuenteHash": "d4671c60016beb06a64a9f617205131c030711aa8994692e91c0d1d2301dec86",
       "manual": true
+    },
+    "data/proyectos/departamentos-merida.json#ubicacion": {
+      "fuenteHash": "624505091eeaabb1c24f1d4bd524f8b67a17721177ddc90f4ff3e9a6c2e947eb",
+      "manual": true
+    },
+    "data/proyectos/departamentos-merida.json#programa": {
+      "fuenteHash": "efde952bf5358781d20294e6bdd86141a06e98bf3b00bca4998344fad4f28371",
+      "manual": true
+    },
+    "data/proyectos/departamentos-merida.json#descripcion_1": {
+      "fuenteHash": "9c90144b5e00877f70a62f4200f85e66fa3200a360e254273b8cf1415078f99b",
+      "manual": true
+    },
+    "data/proyectos/departamentos-merida.json#descripcion_2": {
+      "fuenteHash": "f25f501ada22aec200a83441124605656d8d33f5d1df252b409ba3c4b13939dc",
+      "manual": true
+    },
+    "data/proyectos/playa-regatas.json#ubicacion": {
+      "fuenteHash": "abc4551e0d496769334524bba67442624cb8b83ce165a649b0984bf11aab0efc",
+      "manual": true
+    },
+    "data/proyectos/playa-regatas.json#programa": {
+      "fuenteHash": "937dd7adabc60109596a9182598fbf7c13ff1725d6c5bf488f9d3cdf09056a5d",
+      "manual": true
+    },
+    "data/proyectos/playa-regatas.json#descripcion_1": {
+      "fuenteHash": "112b5b06c1407e7f902a195c1a4ca8d9ff5153e6c3e7dc15a1a78d90f4048645",
+      "manual": true
+    },
+    "data/proyectos/playa-regatas.json#descripcion_2": {
+      "fuenteHash": "0264a39e132e16cfed6835dd9cd9881236363b4e69bee10c8674394b33481438",
+      "manual": true
+    },
+    "data/proyectos/plaza-comercial-tuxpan.json#ubicacion": {
+      "fuenteHash": "ac8a0686cccdc9096873ea6a0c7a2dc16441d9c0b1e27c267794bf7d784b0065",
+      "manual": true
+    },
+    "data/proyectos/plaza-comercial-tuxpan.json#programa": {
+      "fuenteHash": "b17dcdc9785dc38e35c5308506df75731aa5d6df3e34f6d32511b35c036581b5",
+      "manual": true
+    },
+    "data/proyectos/plaza-comercial-tuxpan.json#descripcion_1": {
+      "fuenteHash": "d3fb8384567b855380d4528473415b949aef988f91ce729ca633870e6d03f4d6",
+      "manual": true
+    },
+    "data/proyectos/plaza-comercial-tuxpan.json#descripcion_2": {
+      "fuenteHash": "44734dfbb63dc36e80ae6af81870e436130f8e6e436ace52a8f0543ad0ea467b",
+      "manual": true
+    },
+    "data/proyectos/restaurante-llagar.json#ubicacion": {
+      "fuenteHash": "b5fd65e765a46ccdd96e47e21cb931b35c520843fb42330b10e105675e77ddf7",
+      "manual": true
+    },
+    "data/proyectos/restaurante-llagar.json#programa": {
+      "fuenteHash": "6aca203baeb65ca516f9d1828a4812e7855df6bfd199be7f1f237a04acf8c665",
+      "manual": true
+    },
+    "data/proyectos/restaurante-llagar.json#descripcion_1": {
+      "fuenteHash": "0f386801cc29b859dc1054c5e37187a9712af86af98a37cd03af1142426d3028",
+      "manual": true
+    },
+    "data/proyectos/restaurante-llagar.json#descripcion_2": {
+      "fuenteHash": "fd4233031334fd2defaa755764ccc899d513b599a07fb57129999369e050ff13",
+      "manual": true
     }
   }
 }
