@@ -1,0 +1,26 @@
+{
+  "descripcion_2": "El proyecto Playas Regatas, desarrollado para API Veracruz, propone transformar el borde costero en un espacio público contemporáneo de escala peatonal. A lo largo del malecón se distribuyen cubiertas metálicas de sombra, una plaza con fuente de chorros a nivel de piso, áreas de estancia con bancas, un deck y graderías de madera orientadas al mar, jardineras con palmeras y flores, y pavimentos con patrones geométricos. La propuesta conserva la relación visual con el puerto y los muelles, y ofrece un nuevo punto de encuentro familiar, turístico y recreativo para Veracruz.",
+  "colaboracion": {
+    "activa": false
+  },
+  "estado": "Proyecto",
+  "descripcion_2_en": "The Playas Regatas project, developed for API Veracruz, proposes the transformation of the coastal edge into a contemporary, pedestrian-oriented public realm. Along the promenade, the design incorporates steel shade canopies, a plaza with a flush interactive water fountain, seating areas with benches, a timber deck and stepped seating oriented toward the sea, palm and flowering planting beds, and geometrically patterned paving. The proposal preserves the visual relationship with the port and its docks, creating a new civic, tourist and recreational destination for Veracruz.",
+  "ubicacion_en": "VERACRUZ",
+  "descripcion_1_en": "Waterfront regeneration project at Playas Regatas for API Veracruz: a public promenade designed for recreational and tourist use, integrating a linear waterfront walkway with railings and benches, steel shade canopies and pergolas, a plaza with an interactive floor fountain, a timber deck and stepped seating, palm and flowering planting beds, decorative paving and lighting. The scheme reconnects the city with the sea and frames views of the port's maritime activity.",
+  "nombre": "PLAYA REGATAS",
+  "programa_en": "LANSCAPE",
+  "area": "7,838.08",
+  "tipo": "landscape-design",
+  "galeria": [
+    "https://i.ibb.co/V0bF3qwv/P16-01-Fuentes.png",
+    "https://i.ibb.co/201r7hPV/P16-03-Atardecer.png",
+    "https://i.ibb.co/9mty2V5P/P16-04-Paseo-mar-timo.png",
+    "https://i.ibb.co/xKVn023c/P16-05-Vista-aerea.png"
+  ],
+  "year": 2012,
+  "portada": "https://i.ibb.co/pv8mb3qd/P16-02-Pergolas.png",
+  "programa": "LANSCAPE",
+  "ubicacion": "VERACRUZ",
+  "nombre_en": "REGATAS",
+  "descripcion_1": "Proyecto de regeneración del frente costero de Playas Regatas para API Veracruz: un malecón público de uso recreativo y turístico que integra paseo lineal con barandales y bancas frente al mar, pérgolas y cubiertas metálicas, plazoleta con fuente interactiva, deck y graderías de madera, jardineras con palmeras y vegetación floral, pavimentos decorativos y alumbrado. La propuesta conecta la ciudad con el mar y aprovecha las vistas a la actividad portuaria."
+}

@@ -1,10 +1,23 @@
 {
-  "nombre": "Alberto Antonio Manzano Fonseca",
-  "titulo": "Arquitecto",
-  "titulo_en": "Architect",
-  "foto": "https://i.ibb.co/1thCYwzg/image.png",
-  "sintesis": "Arquitecto con más de 15 años de experiencia en diseño, supervisión y ejecución de obra. Con base en Veracruz, México, desarrolla proyectos residenciales, comerciales y gastronómicos con especial atención a la integración estructural, la precisión técnica y la identidad del lugar.",
-  "sintesis_en": "Architect with more than 15 years of experience in design, construction supervision and project execution. Based in Veracruz, Mexico, he develops residential, commercial and hospitality projects with special attention to structural integration, technical precision and the identity of place.",
+  "formacion": [
+    {
+      "titulo": "Maestría en Diseño Arquitectónico y Bioclimatismo",
+      "titulo_en": "Master's Degree in Architectural Design and Bioclimatism",
+      "institucion": "Universidad Cristóbal Colón",
+      "periodo": "2009 – 2011",
+      "ubicacion": "Veracruz, México",
+      "ubicacion_en": "Veracruz, Mexico"
+    },
+    {
+      "titulo": "Licenciatura en Arquitectura",
+      "titulo_en": "Bachelor's Degree in Architecture",
+      "institucion": "Universidad Cristóbal Colón",
+      "periodo": "2004 – 2008",
+      "ubicacion": "Veracruz, México",
+      "ubicacion_en": "Veracruz, Mexico"
+    }
+  ],
+  "foto": "https://i.ibb.co/jvK6xDYj/image.png",
   "areas": [
     "Residencial",
     "Comercial",
@@ -12,12 +25,14 @@
     "Corporativo",
     "Interiorismo"
   ],
+  "nombre": "Alberto Antonio Manzano Fonseca",
+  "titulo_en": "Architect",
   "experiencia": [
     {
       "empresa": "CAHUE Arquitectura",
       "rol": "Proyectista / Supervisor de Obra",
       "rol_en": "Designer / Construction Supervisor",
-      "periodo": "2019 – Actualidad"
+      "periodo": "2019 – 2026"
     },
     {
       "empresa": "COEPSA",
@@ -50,24 +65,9 @@
       "periodo": "2008 – 2011"
     }
   ],
-  "formacion": [
-    {
-      "titulo": "Maestría en Diseño Arquitectónico y Bioclimatismo",
-      "titulo_en": "Master's Degree in Architectural Design and Bioclimatism",
-      "institucion": "Universidad Cristóbal Colón",
-      "periodo": "2009 – 2011",
-      "ubicacion": "Veracruz, México",
-      "ubicacion_en": "Veracruz, Mexico"
-    },
-    {
-      "titulo": "Licenciatura en Arquitectura",
-      "titulo_en": "Bachelor's Degree in Architecture",
-      "institucion": "Universidad Cristóbal Colón",
-      "periodo": "2004 – 2008",
-      "ubicacion": "Veracruz, México",
-      "ubicacion_en": "Veracruz, Mexico"
-    }
-  ],
+  "sintesis_en": "Architect with more than 15 years of experience in design, construction supervision and project execution. Based in Veracruz, Mexico, he develops residential, commercial and hospitality projects with special attention to structural integration, technical precision and the identity of place.",
+  "sintesis": "Arquitecto con más de 15 años de experiencia en diseño, supervisión y ejecución de obra. Con base en Veracruz, México, desarrolla proyectos residenciales, comerciales y gastronómicos con especial atención a la integración estructural, la precisión técnica y la identidad del lugar.",
+  "titulo": "Arquitecto",
   "herramientas": [
     "AutoCAD",
     "SketchUp",

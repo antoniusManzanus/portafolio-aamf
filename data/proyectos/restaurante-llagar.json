@@ -1,0 +1,30 @@
+{
+  "descripcion_2": "Proyecto integral de interiorismo para restaurante en Xalapa: redistribución de comedor principal, comedor panorámico, terraza, barra, cava, salón privado y sanitarios accesibles. La paleta combina travertino, nogal, acero negro, mármol verde y piel curtida, con iluminación indirecta cálida. Destacan el plafón hexagonal suspendido con luminarias esféricas de vidrio ahumado, la pérgola de madera con cerramiento acristalado en terraza, la celosía retroiluminada del salón privado y un diseño accesible con señalización luminosa y sanitario adaptado.",
+  "colaboracion": {
+    "activa": false
+  },
+  "estado": "Construido",
+  "descripcion_2_en": "Full interior design scope for a restaurant in Xalapa: spatial layout of the main dining room, panoramic dining area, terrace, bar, wine cellar, private room and accessible restrooms. Material palette of travertine, walnut, black steel, green marble and leather, with warm indirect lighting. Key features include the suspended hexagonal ceiling with smoked-glass spherical pendant clusters, the timber pergola with glazed enclosure on the terrace, the backlit carved timber screen in the private room, and accessible design with illuminated signage and an adapted restroom.",
+  "ubicacion_en": "XALAPA, VERACRUZ",
+  "descripcion_1_en": "El Llagar Xalapa is an upscale restaurant interior where natural stone and timber meet blackened steel. A suspended hexagonal ceiling canopy with clusters of smoked-glass globe pendants anchors the panoramic dining room, framed by travertine-clad columns and full-height glazing. A geometric green-and-terracotta marble bar, integrated wine display, timber-slat pergola terrace and a private dining room with laser-cut timber screen complete a warm, sophisticated dining experience.",
+  "nombre": "RESTAURANTE LLAGAR",
+  "programa_en": "RESTAURANT",
+  "area": "115 M2",
+  "tipo": "gastronomia",
+  "galeria": [
+    "https://i.ibb.co/YTTkk0LN/01-Barra.jpg",
+    "https://i.ibb.co/r220mXn4/02-Comedor-y-cava.jpg",
+    "https://i.ibb.co/W4K8S8C4/03-Terraza.jpg",
+    "https://i.ibb.co/gFrmVCgT/04-Salon-principal.jpg",
+    "https://i.ibb.co/gbc2tyqK/05-Comedor-panoramico.jpg",
+    "https://i.ibb.co/d1SFdM2/06-Comedor-y-bar.jpg",
+    "https://i.ibb.co/39QDC2pp/07-Salon-privado.jpg",
+    "https://i.ibb.co/5XKz1WqN/08-Sanitarios.jpg",
+    "https://i.ibb.co/0jYmpkjq/09-Sanitarios-accesibles.jpg"
+  ],
+  "year": 2025,
+  "portada": "https://i.ibb.co/gFrmVCgT/04-Salon-principal.jpg",
+  "programa": "RESTAURANTE",
+  "ubicacion": "XALAPA, VERACRUZ",
+  "descripcion_1": "El Llagar Xalapa es un restaurante de autor donde la calidez de la piedra natural y la madera convive con el carácter del acero negro. Un gran dosel hexagonal con racimos de lámparas esféricas de vidrio ahumado organiza el comedor panorámico, flanqueado por columnas de travertino y vistas abiertas a la ciudad. La barra revestida con geometrías en mármol verde y terracota, la cava integrada, la terraza con pérgola de madera y el salón privado con celosía tallada completan una experiencia gastronómica sofisticada y acogedora."
+}
